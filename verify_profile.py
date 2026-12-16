@@ -15,33 +15,25 @@ REQUIRED_TOP = [
 VALID_CATS = {"endings", "connectors", "vergleiche", "gefuehle", "hoeflich"}
 VALID_TYPES = {"inline", "choice", "text", "dual", "bank"}
 
+# ponytail: compact lookup tables replace nested if/elif declension ladders
+ART_ENDINGS = {
+    "def": {"nom": {"m": "er", "n": "as", "f": "ie", "p": "ie"}, "akk": {"m": "en", "n": "as", "f": "ie", "p": "ie"}, "dat": {"m": "em", "n": "em", "f": "er", "p": "en"}},
+    "indef": {"nom": {"m": "-", "n": "-", "f": "e", "p": "e"}, "akk": {"m": "en", "n": "-", "f": "e", "p": "e"}, "dat": {"m": "em", "n": "em", "f": "er", "p": "en"}},
+}
+
 def expected_adj_ending(art, case, gen):
     if art == "def":
         return "e" if ((case == "nom" and gen != "p") or (case == "akk" and gen in ("f", "n"))) else "en"
     if art in ("indef", "poss"):
-        if case == "nom" and gen == "m": return "er"
-        if case in ("nom", "akk") and gen == "n": return "es"
-        if case in ("nom", "akk") and gen == "f": return "e"
-        return "en"
+        return {("nom", "m"): "er", ("nom", "n"): "es", ("akk", "n"): "es", ("nom", "f"): "e", ("akk", "f"): "e"}.get((case, gen), "en")
     if art == "zero" and gen == "p":
         return "e" if case in ("nom", "akk") else "en"
     raise ValueError(f"Unsupported grammar combo: {art}/{case}/{gen}")
 
 def expected_art_ending(art, case, gen, pre):
-    low = pre.lower()
-    if art == "def" and low == "d":
-        return {
-            "nom": {"m": "er", "n": "as", "f": "ie", "p": "ie"},
-            "akk": {"m": "en", "n": "as", "f": "ie", "p": "ie"},
-            "dat": {"m": "em", "n": "em", "f": "er", "p": "en"},
-        }[case][gen]
-    if art in ("indef", "poss"):
-        return {
-            "nom": {"m": "-", "n": "-", "f": "e", "p": "e"},
-            "akk": {"m": "en", "n": "-", "f": "e", "p": "e"},
-            "dat": {"m": "em", "n": "em", "f": "er", "p": "en"},
-        }[case][gen]
-    return None
+    if art == "def" and pre.lower() == "d":
+        return ART_ENDINGS["def"][case][gen]
+    return ART_ENDINGS["indef"][case][gen] if art in ("indef", "poss") else None
 
 def verify_profile(path):
     errors = []

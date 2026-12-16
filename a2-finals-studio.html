@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Khoi · Netzwerk neu A2.1 — Finals | Guided Discovery</title>
   <style>
-    @layer reset, tokens, base, components, modes, utilities;
+    @layer reset, tokens, base, layout, components, modes, utilities;
 
     @layer reset {
       :where(html, body, main, header, nav, section, article, dialog, div, ul, ol, li, p, h1, h2, h3, h4, figure, figcaption, blockquote, pre, table, thead, tbody, tr, th, td, fieldset, legend, button, input, textarea, select, form) {
@@ -1622,160 +1622,72 @@
        * Deterministic runtime schema validator for learner profile JSON payloads.
        * Returns { valid: boolean, errors: string[] }.
        */
+      // ponytail: table-driven runtime validator replaces 155 lines of repeated field checks
       function validateProfile(obj) {
         const errors = [];
-        if (!isPlainObject(obj)) {
-          return { valid: false, errors: ["Root value must be a JSON object."] };
-        }
-        if (!isNonEmptyString(obj.schema_version)) {
-          errors.push("schema_version: must be a non-empty string.");
-        }
+        const need = (cond, msg) => { if (!cond) errors.push(msg); };
+        const reqStrs = (rec, keys, prefix) => keys.forEach((k) => need(isNonEmptyString(rec?.[k]), `${prefix}.${k}: required string.`));
+        if (!isPlainObject(obj)) return { valid: false, errors: ["Root value must be a JSON object."] };
 
-        if (!isPlainObject(obj.learner)) {
-          errors.push("learner: must be an object.");
-        } else {
+        need(isNonEmptyString(obj.schema_version), "schema_version: required string.");
+
+        if (!isPlainObject(obj.learner)) errors.push("learner: must be an object.");
+        else {
           const l = obj.learner;
-          if (!isNonEmptyString(l.name)) errors.push("learner.name: must be a non-empty string.");
-          if (!isNonEmptyString(l.exam_label)) errors.push("learner.exam_label: must be a non-empty string.");
-          if (typeof l.focus_summary !== "string") errors.push("learner.focus_summary: must be a string.");
-          if (!Array.isArray(l.priority_categories) || l.priority_categories.length === 0 || !l.priority_categories.every(isNonEmptyString)) {
-            errors.push("learner.priority_categories: must be a non-empty array of strings.");
-          }
-          if (!Array.isArray(l.weakness_map) || l.weakness_map.length === 0) {
-            errors.push("learner.weakness_map: must be a non-empty array.");
-          } else {
-            l.weakness_map.forEach((w, i) => {
-              if (!isPlainObject(w)) {
-                errors.push(`learner.weakness_map[${i}]: must be an object.`);
-                return;
-              }
-              if (typeof w.rank !== "number") errors.push(`learner.weakness_map[${i}].rank: must be a number.`);
-              if (!isNonEmptyString(w.id)) errors.push(`learner.weakness_map[${i}].id: must be a string.`);
-              if (!isNonEmptyString(w.bug)) errors.push(`learner.weakness_map[${i}].bug: must be a string.`);
-              if (typeof w.evidence !== "string") errors.push(`learner.weakness_map[${i}].evidence: must be a string.`);
-              if (!isNonEmptyString(w.fix)) errors.push(`learner.weakness_map[${i}].fix: must be a string.`);
-            });
-          }
-        }
-
-        if (!Array.isArray(obj.connector_matrix) || obj.connector_matrix.length === 0) {
-          errors.push("connector_matrix: must be a non-empty array.");
-        } else {
-          obj.connector_matrix.forEach((c, i) => {
-            if (!isPlainObject(c)) {
-              errors.push(`connector_matrix[${i}]: must be an object.`);
-              return;
-            }
-            if (!isNonEmptyString(c.pair)) errors.push(`connector_matrix[${i}].pair: must be a string.`);
-            if (!isNonEmptyString(c.failure_mode)) errors.push(`connector_matrix[${i}].failure_mode: must be a string.`);
-            for (const side of ["left", "right"]) {
-              const s = c[side];
-              if (!isPlainObject(s)) {
-                errors.push(`connector_matrix[${i}].${side}: must be an object.`);
-              } else {
-                if (!isNonEmptyString(s.word)) errors.push(`connector_matrix[${i}].${side}.word: must be a string.`);
-                if (!isNonEmptyString(s.syntax)) errors.push(`connector_matrix[${i}].${side}.syntax: must be a string.`);
-                if (!isNonEmptyString(s.example)) errors.push(`connector_matrix[${i}].${side}.example: must be a string.`);
-              }
-            }
+          reqStrs(l, ["name", "exam_label"], "learner");
+          need(typeof l.focus_summary === "string", "learner.focus_summary: must be a string.");
+          need(Array.isArray(l.priority_categories) && l.priority_categories.length > 0 && l.priority_categories.every(isNonEmptyString), "learner.priority_categories: non-empty string[].");
+          if (!Array.isArray(l.weakness_map) || !l.weakness_map.length) errors.push("learner.weakness_map: non-empty array.");
+          else l.weakness_map.forEach((w, i) => {
+            if (!isPlainObject(w)) return errors.push(`learner.weakness_map[${i}]: object required.`);
+            need(typeof w.rank === "number", `learner.weakness_map[${i}].rank: number required.`);
+            reqStrs(w, ["id", "bug", "fix"], `learner.weakness_map[${i}]`);
+            need(typeof w.evidence === "string", `learner.weakness_map[${i}].evidence: string required.`);
           });
         }
 
-        if (!Array.isArray(obj.gefuehle_bank) || obj.gefuehle_bank.length === 0 || !obj.gefuehle_bank.every(isNonEmptyString)) {
-          errors.push("gefuehle_bank: must be a non-empty array of strings.");
-        }
+        if (!Array.isArray(obj.connector_matrix) || !obj.connector_matrix.length) errors.push("connector_matrix: non-empty array.");
+        else obj.connector_matrix.forEach((c, i) => {
+          if (!isPlainObject(c)) return errors.push(`connector_matrix[${i}]: object required.`);
+          reqStrs(c, ["pair", "failure_mode"], `connector_matrix[${i}]`);
+          ["left", "right"].forEach((s) => isPlainObject(c[s]) ? reqStrs(c[s], ["word", "syntax", "example"], `connector_matrix[${i}].${s}`) : errors.push(`connector_matrix[${i}].${s}: object required.`));
+        });
 
-        if (!Array.isArray(obj.drills) || obj.drills.length === 0) {
-          errors.push("drills: must be a non-empty array.");
-        } else {
-          obj.drills.forEach((d, i) => {
-            if (!isPlainObject(d)) {
-              errors.push(`drills[${i}]: must be an object.`);
-              return;
-            }
-            if (!isNonEmptyString(d.id)) errors.push(`drills[${i}].id: must be a non-empty string.`);
-            if (!isNonEmptyString(d.cat)) errors.push(`drills[${i}].cat: must be a non-empty string.`);
-            if (!DRILL_TYPES.has(d.type)) errors.push(`drills[${i}].type: invalid type "${d.type}".`);
-            if (!isNonEmptyString(d.label)) errors.push(`drills[${i}].label: must be a non-empty string.`);
-            if (!isNonEmptyString(d.diag)) errors.push(`drills[${i}].diag: must be a non-empty string.`);
-            if (d.type === "inline") {
-              if (!Array.isArray(d.parts) || d.parts.length === 0) {
-                errors.push(`drills[${i}].parts: inline drill requires non-empty parts array.`);
-              } else {
-                const hasSlot = d.parts.some((p) => isPlainObject(p) && typeof p.pre === "string" && typeof p.ans === "string");
-                if (!hasSlot) errors.push(`drills[${i}].parts: must include at least one {pre, ans} slot.`);
-              }
-            } else if (d.type === "choice") {
-              if (!isNonEmptyString(d.prompt)) errors.push(`drills[${i}].prompt: required.`);
-              if (!Array.isArray(d.options) || d.options.length < 2) errors.push(`drills[${i}].options: needs >= 2 options.`);
-              if (!isNonEmptyString(d.correct)) errors.push(`drills[${i}].correct: required.`);
-            } else if (d.type === "text" || d.type === "bank") {
-              if (!isNonEmptyString(d.prompt)) errors.push(`drills[${i}].prompt: required.`);
-              if (!Array.isArray(d.answers) || d.answers.length === 0 || !d.answers.every(isNonEmptyString)) {
-                errors.push(`drills[${i}].answers: must be a non-empty array of strings.`);
-              }
-            } else if (d.type === "dual") {
-              if (!isNonEmptyString(d.prompt)) errors.push(`drills[${i}].prompt: required.`);
-              if (!Array.isArray(d.blanks) || d.blanks.length !== 2 || !d.blanks.every((b) => Array.isArray(b) && b.length >= 2 && isNonEmptyString(b[0]))) {
-                errors.push(`drills[${i}].blanks: dual drill requires 2 [answer, label] pairs.`);
-              }
-            }
+        need(Array.isArray(obj.gefuehle_bank) && obj.gefuehle_bank.length > 0 && obj.gefuehle_bank.every(isNonEmptyString), "gefuehle_bank: non-empty string[].");
+
+        if (!Array.isArray(obj.drills) || !obj.drills.length) errors.push("drills: non-empty array.");
+        else obj.drills.forEach((d, i) => {
+          if (!isPlainObject(d)) return errors.push(`drills[${i}]: object required.`);
+          reqStrs(d, ["id", "cat", "label", "diag"], `drills[${i}]`);
+          need(DRILL_TYPES.has(d.type), `drills[${i}].type: invalid "${d.type}".`);
+          if (d.type === "inline") need(Array.isArray(d.parts) && d.parts.some((p) => isPlainObject(p) && typeof p.pre === "string" && typeof p.ans === "string"), `drills[${i}].parts: needs {pre, ans} slot.`);
+          else if (d.type === "choice") { reqStrs(d, ["prompt", "correct"], `drills[${i}]`); need(Array.isArray(d.options) && d.options.length >= 2, `drills[${i}].options: >=2.`); }
+          else if (d.type === "text" || d.type === "bank") { reqStrs(d, ["prompt"], `drills[${i}]`); need(Array.isArray(d.answers) && d.answers.length > 0 && d.answers.every(isNonEmptyString), `drills[${i}].answers: non-empty string[].`); }
+          else if (d.type === "dual") { reqStrs(d, ["prompt"], `drills[${i}]`); need(Array.isArray(d.blanks) && d.blanks.length === 2 && d.blanks.every((b) => Array.isArray(b) && b.length >= 2 && isNonEmptyString(b[0])), `drills[${i}].blanks: 2 pairs.`); }
+        });
+
+        if (!Array.isArray(obj.reading_sets) || !obj.reading_sets.length) errors.push("reading_sets: non-empty array.");
+        else obj.reading_sets.forEach((r, i) => {
+          if (!isPlainObject(r)) return errors.push(`reading_sets[${i}]: object required.`);
+          reqStrs(r, ["id", "title", "passage"], `reading_sets[${i}]`);
+          if (!Array.isArray(r.questions) || !r.questions.length) errors.push(`reading_sets[${i}].questions: non-empty array.`);
+          else r.questions.forEach((q, qi) => need(isPlainObject(q) && isNonEmptyString(q.q) && Array.isArray(q.opts) && q.opts.length >= 2 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.opts.length && isNonEmptyString(q.why), `reading_sets[${i}].questions[${qi}]: invalid shape.`));
+        });
+
+        if (!isPlainObject(obj.email_prompts)) errors.push("email_prompts: must be an object.");
+        else {
+          ["party", "formal"].forEach((k) => {
+            const p = obj.email_prompts[k];
+            need(isPlainObject(p) && isNonEmptyString(p.label) && isNonEmptyString(p.passage) && Array.isArray(p.points) && p.points.length > 0 && typeof p.formal === "boolean", `email_prompts.${k}: invalid shape.`);
           });
+          need(isNonEmptyString(obj.email_prompts.model_upgraded), "email_prompts.model_upgraded: required string.");
         }
 
-        if (!Array.isArray(obj.reading_sets) || obj.reading_sets.length === 0) {
-          errors.push("reading_sets: must be a non-empty array.");
-        } else {
-          obj.reading_sets.forEach((r, i) => {
-            if (!isPlainObject(r)) {
-              errors.push(`reading_sets[${i}]: must be an object.`);
-              return;
-            }
-            if (!isNonEmptyString(r.id)) errors.push(`reading_sets[${i}].id: required.`);
-            if (!isNonEmptyString(r.title)) errors.push(`reading_sets[${i}].title: required.`);
-            if (!isNonEmptyString(r.passage)) errors.push(`reading_sets[${i}].passage: required.`);
-            if (!Array.isArray(r.questions) || r.questions.length === 0) {
-              errors.push(`reading_sets[${i}].questions: must be a non-empty array.`);
-            } else {
-              r.questions.forEach((q, qi) => {
-                if (!isPlainObject(q) || !isNonEmptyString(q.q) || !Array.isArray(q.opts) || q.opts.length < 2 || !Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.opts.length || !isNonEmptyString(q.why)) {
-                  errors.push(`reading_sets[${i}].questions[${qi}]: invalid question shape or out-of-bounds correct index.`);
-                }
-              });
-            }
-          });
-        }
-
-        if (!isPlainObject(obj.email_prompts)) {
-          errors.push("email_prompts: must be an object.");
-        } else {
-          for (const key of ["party", "formal"]) {
-            const p = obj.email_prompts[key];
-            if (!isPlainObject(p) || !isNonEmptyString(p.label) || !isNonEmptyString(p.passage) || !Array.isArray(p.points) || p.points.length === 0 || typeof p.formal !== "boolean") {
-              errors.push(`email_prompts.${key}: must have label, passage, points[], and boolean formal.`);
-            }
-          }
-          if (!isNonEmptyString(obj.email_prompts.model_upgraded)) {
-            errors.push("email_prompts.model_upgraded: must be a non-empty string.");
-          }
-        }
-
-        if (!Array.isArray(obj.mock_items) || obj.mock_items.length === 0) {
-          errors.push("mock_items: must be a non-empty array.");
-        } else {
-          obj.mock_items.forEach((m, i) => {
-            if (!isPlainObject(m)) {
-              errors.push(`mock_items[${i}]: must be an object.`);
-              return;
-            }
-            if (!isNonEmptyString(m.id) || !isNonEmptyString(m.label) || !isNonEmptyString(m.q) || !MOCK_KINDS.has(m.kind) || !isNonEmptyString(m.ans)) {
-              errors.push(`mock_items[${i}]: must have id, label, q, valid kind (choice|text), and ans.`);
-            }
-            if (m.kind === "choice" && (!Array.isArray(m.opts) || m.opts.length < 2)) {
-              errors.push(`mock_items[${i}].opts: choice mock item requires >= 2 options.`);
-            }
-          });
-        }
+        if (!Array.isArray(obj.mock_items) || !obj.mock_items.length) errors.push("mock_items: non-empty array.");
+        else obj.mock_items.forEach((m, i) => {
+          need(isPlainObject(m) && isNonEmptyString(m.id) && isNonEmptyString(m.label) && isNonEmptyString(m.q) && MOCK_KINDS.has(m.kind) && isNonEmptyString(m.ans), `mock_items[${i}]: invalid shape.`);
+          if (m?.kind === "choice") need(Array.isArray(m.opts) && m.opts.length >= 2, `mock_items[${i}].opts: >=2.`);
+        });
 
         return { valid: errors.length === 0, errors };
       }
@@ -1862,67 +1774,29 @@
               if (!input) return;
               const start = input.selectionStart ?? input.value.length;
               const end = input.selectionEnd ?? input.value.length;
-              input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+              input.setRangeText(ch, start, end, "end");
               input.focus();
-              input.setSelectionRange(start + ch.length, start + ch.length);
               input.dispatchEvent(new Event("input", { bubbles: true }));
             }
           }, ch))
         );
       }
 
-      // Application State
-      const state = {
-        profile: structuredClone(defaultProfile),
-        mode: "learn",
-
-        // Learn state
-        learnLesson: 0,
-        box5Step: 0,
-        box5Prediction: null,
-        box5SelectedCell: "nom-n",
-        box5MiniChoice: null,
-        connectorPairIdx: 0,
-        flippedCards: { left: false, right: false },
-        decoder: { caseKey: "akk", artKey: "def", nounKey: "rock" },
-
-        // Drill state
-        drillFilter: "all",
-        drillCursor: 0,
-        drillShowHint: false,
-        drillChecked: false,
-        drillResult: null,
-        drillInputs: {},
-        drillChoice: null,
-        missedDrillIds: new Set(),
-        masteredDrillIds: new Set(),
-        activeInputRef: null,
-
-        // Read state
-        readPassageIdx: 0,
-        readQuestionIdx: 0,
-        readChoice: null,
-        readChecked: false,
-        trapRadarOn: false,
-
-        // Email state
-        emailKind: "party",
-        emailDrafts: { party: "", formal: "" },
-        emailShowModel: false,
-
-        // Mock state
-        mockIdx: 0,
-        mockAnswers: {},
-        mockSecondsLeft: 15 * 60,
-        mockPaused: false,
-        mockFinished: false,
-        mockTimerId: null,
-        mockQueuedCount: 0,
-
-        // Review state
-        reviewTab: "weakness",
-        checklistDone: new Set()
-      };
+      // Application State (single source of truth for init + hot-reload)
+      function createInitialState(profile, mode = "learn") {
+        return {
+          profile: structuredClone(profile), mode,
+          learnLesson: 0, box5Step: 0, box5Prediction: null, box5SelectedCell: "nom-n", box5MiniChoice: null,
+          connectorPairIdx: 0, flippedCards: { left: false, right: false }, decoder: { caseKey: "akk", artKey: "def", nounKey: "rock" },
+          drillFilter: "all", drillCursor: 0, drillShowHint: false, drillChecked: false, drillResult: null,
+          drillInputs: {}, drillChoice: null, missedDrillIds: new Set(), masteredDrillIds: new Set(), activeInputRef: null,
+          readPassageIdx: 0, readQuestionIdx: 0, readChoice: null, readChecked: false, trapRadarOn: false,
+          emailKind: "party", emailDrafts: { party: "", formal: "" }, emailShowModel: false,
+          mockIdx: 0, mockAnswers: {}, mockSecondsLeft: 15 * 60, mockPaused: false, mockFinished: false, mockTimerId: null, mockQueuedCount: 0,
+          reviewTab: "weakness", checklistDone: new Set()
+        };
+      }
+      const state = createInitialState(defaultProfile);
 
       // Grammar Data for Learn & Review
       const FIVE_BOX_CELLS = [
@@ -3595,28 +3469,7 @@
 
       function hotReloadProfile(newProfile) {
         stopMockTimer();
-        state.profile = structuredClone(newProfile);
-        state.connectorPairIdx = 0;
-        state.flippedCards = { left: false, right: false };
-        state.drillFilter = "all";
-        state.drillCursor = 0;
-        resetDrillQuestionState();
-        state.missedDrillIds.clear();
-        state.masteredDrillIds.clear();
-        state.readPassageIdx = 0;
-        state.readQuestionIdx = 0;
-        state.readChoice = null;
-        state.readChecked = false;
-        state.trapRadarOn = false;
-        state.emailKind = "party";
-        state.emailDrafts = { party: "", formal: "" };
-        state.emailShowModel = false;
-        state.mockIdx = 0;
-        state.mockAnswers = {};
-        state.mockSecondsLeft = 15 * 60;
-        state.mockPaused = false;
-        state.mockFinished = false;
-        state.mockQueuedCount = 0;
+        Object.assign(state, createInitialState(newProfile, state.mode));
         updateHeaderMeta();
         render();
         announce(`Loaded learner profile for ${newProfile.learner.name}.`);
