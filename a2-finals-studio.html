@@ -1,0 +1,3705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khoi · Netzwerk neu A2.1 — Finals | Guided Discovery</title>
+  <style>
+    @layer reset, tokens, base, components, modes, utilities;
+
+    @layer reset {
+      :where(html, body, main, header, nav, section, article, dialog, div, ul, ol, li, p, h1, h2, h3, h4, figure, figcaption, blockquote, pre, table, thead, tbody, tr, th, td, fieldset, legend, button, input, textarea, select, form) {
+        box-sizing: border-box;
+      }
+      :where(body, h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+        margin: 0;
+      }
+      :where(ul, ol) {
+        padding-inline-start: 0;
+        list-style: none;
+      }
+      :where(button, input, textarea, select) {
+        font: inherit;
+        color: inherit;
+      }
+    }
+
+    @layer tokens {
+      :root {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --surface-subtle: #f3f1ec;
+        --surface-muted: #ebe7de;
+        --ink: #141414;
+        --ink-muted: #52504a;
+        --ink-subtle: #6b6860;
+        --border: #e4dfd5;
+        --border-strong: #c8c1b4;
+
+        --blue: #1d4ed8;
+        --blue-hover: #1e40af;
+        --blue-soft: #eff4ff;
+        --blue-border: #bfd4fe;
+
+        --ochre: #9a4205;
+        --ochre-accent: #b45309;
+        --ochre-soft: #fef6e6;
+        --ochre-border: #f7d996;
+
+        --green: #166534;
+        --green-soft: #f0fdf4;
+        --green-border: #bbf7d0;
+
+        --red: #b91c1c;
+        --red-soft: #fef2f2;
+        --red-border: #fecaca;
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-pill: 999px;
+
+        --shadow-sheet: 0 1px 3px rgb(20 20 20 / 0.04), 0 8px 24px rgb(20 20 20 / 0.04);
+        --shadow-hover: 0 4px 14px rgb(20 20 20 / 0.07);
+
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --measure: 65ch;
+        --stage-max: 47rem;
+      }
+    }
+
+    @layer base {
+      html {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        scrollbar-gutter: stable;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        min-block-size: 100dvb;
+        background: var(--bg);
+        color: var(--ink);
+        text-align: start;
+      }
+
+      h1, h2, h3 {
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        font-weight: 700;
+      }
+
+      h1 {
+        font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);
+      }
+
+      h2 {
+        font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+      }
+
+      h3 {
+        font-size: 1rem;
+      }
+
+      p {
+        max-inline-size: var(--measure);
+        text-wrap: pretty;
+      }
+
+      button {
+        cursor: pointer;
+        border: 1px solid transparent;
+        background: transparent;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      :where(a:any-link, button, input, textarea, select, summary, [tabindex="0"]):focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      strong {
+        font-weight: 700;
+      }
+    }
+
+    @layer layout {
+      .topbar {
+        background: rgb(255 255 255 / 0.94);
+        border-block-end: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+      }
+
+      .topbar-inner {
+        max-inline-size: 68rem;
+        margin-inline: auto;
+        padding-block: 0.55rem;
+        padding-inline: 0.75rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "brand actions"
+          "nav nav";
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+      }
+
+      .brand-group {
+        grid-area: brand;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-inline-size: 0;
+      }
+
+      .brand-mark {
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
+        border-radius: 7px;
+        background: var(--ink);
+        color: var(--surface);
+        display: grid;
+        place-items: center;
+        font-size: 0.78rem;
+        font-weight: 800;
+        flex: none;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-meta {
+        min-inline-size: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.15rem 0.45rem;
+      }
+
+      .brand-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+      }
+
+      .brand-learner {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-actions {
+        grid-area: actions;
+        display: flex;
+        align-items: center;
+      }
+
+      .mode-nav {
+        grid-area: nav;
+        inline-size: 100%;
+        min-inline-size: 0;
+      }
+
+      .mode-list {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.25rem;
+        inline-size: 100%;
+      }
+
+      .mode-list > li {
+        min-inline-size: 0;
+      }
+
+      .mode-btn {
+        position: relative;
+        inline-size: 100%;
+        min-block-size: 44px;
+        padding-block: 0.5rem;
+        padding-inline: 0.15rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-align: center;
+        white-space: nowrap;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .mode-btn:hover:not([aria-current="page"]) {
+        color: var(--ink);
+        background: var(--surface-subtle);
+      }
+
+      .mode-btn[aria-current="page"] {
+        color: var(--ink);
+        font-weight: 700;
+        background: var(--surface-subtle);
+      }
+
+      .mode-btn[aria-current="page"]::after {
+        content: "";
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: 18%;
+        border-block-end: 3px solid var(--ink);
+        border-radius: 3px 3px 0 0;
+      }
+
+      @media (min-width: 860px) {
+        .topbar {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 20;
+        }
+
+        .topbar-inner {
+          padding-block: 0.65rem;
+          padding-inline: 1.5rem;
+          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+          grid-template-areas: "brand nav actions";
+        }
+
+        .topbar-actions {
+          justify-self: end;
+        }
+
+        .mode-nav {
+          inline-size: auto;
+        }
+
+        .mode-list {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          inline-size: auto;
+        }
+
+        .mode-btn {
+          inline-size: auto;
+          min-block-size: 40px;
+          padding-block: 0.5rem;
+          padding-inline: 0.9rem;
+          font-size: 0.875rem;
+        }
+      }
+
+      .stage {
+        max-inline-size: var(--stage-max);
+        margin-inline: auto;
+        padding-block: clamp(1.25rem, 4vw, 2.75rem) clamp(2.5rem, 6vw, 4rem);
+        padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+        display: grid;
+        gap: 1.25rem;
+      }
+    }
+
+    @layer components {
+      .control-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem 0.75rem;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .pill-btn {
+        min-block-size: 38px;
+        padding-block: 0.4rem;
+        padding-inline: 0.85rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink-muted);
+        font-size: 0.84rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .pill-btn:hover:not(:disabled):not([aria-pressed="true"]) {
+        border-color: var(--border-strong);
+        color: var(--ink);
+        background: var(--surface-subtle);
+      }
+
+      .pill-btn[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--surface);
+      }
+
+      .pill-btn--replay[aria-pressed="true"] {
+        background: var(--ochre-accent);
+        border-color: var(--ochre-accent);
+        color: var(--surface);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-block-size: 44px;
+        padding-block: 0.65rem;
+        padding-inline: 1.35rem;
+        border-radius: var(--radius-pill);
+        background: var(--ink);
+        color: var(--surface);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: #2b2b2b;
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-block-size: 44px;
+        padding-block: 0.55rem;
+        padding-inline: 1.1rem;
+        border-radius: var(--radius-pill);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--surface-subtle);
+        border-color: var(--ink);
+      }
+
+      .btn-compact {
+        min-block-size: 36px;
+        padding-block: 0.35rem;
+        padding-inline: 0.8rem;
+        font-size: 0.8125rem;
+      }
+
+      .sheet {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sheet);
+        padding: clamp(1.25rem, 4vw, 2.25rem);
+        display: grid;
+        gap: 1.35rem;
+        min-inline-size: 0;
+      }
+
+      .sheet-header {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .eyebrow-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .eyebrow {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+
+      .eyebrow--ochre {
+        color: var(--ochre);
+      }
+
+      .counter-badge {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        background: var(--surface-subtle);
+        padding: 0.2rem 0.6rem;
+        border-radius: var(--radius-pill);
+      }
+
+      .progress-track {
+        display: flex;
+        gap: 0.35rem;
+        inline-size: 100%;
+      }
+
+      .progress-seg {
+        flex: 1 1 0;
+        block-size: 5px;
+        border-radius: var(--radius-pill);
+        background: var(--surface-muted);
+      }
+
+      .progress-seg.is-done {
+        background: var(--blue);
+      }
+
+      .progress-seg.is-active {
+        background: var(--ink);
+      }
+
+      .callout {
+        padding: 0.95rem 1.1rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        border-inline-start-width: 4px;
+        background: var(--surface-subtle);
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.9375rem;
+      }
+
+      .callout--blue {
+        background: var(--blue-soft);
+        border-color: var(--blue-border);
+        border-inline-start-color: var(--blue);
+      }
+
+      .callout--ochre {
+        background: var(--ochre-soft);
+        border-color: var(--ochre-border);
+        border-inline-start-color: var(--ochre-accent);
+      }
+
+      .callout--green {
+        background: var(--green-soft);
+        border-color: var(--green-border);
+        border-inline-start-color: var(--green);
+      }
+
+      .callout--red {
+        background: var(--red-soft);
+        border-color: var(--red-border);
+        border-inline-start-color: var(--red);
+      }
+
+      .callout-title {
+        font-weight: 700;
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .callout--green .callout-title { color: var(--green); }
+      .callout--red .callout-title { color: var(--red); }
+      .callout--blue .callout-title { color: var(--blue); }
+      .callout--ochre .callout-title { color: var(--ochre); }
+
+      .choice-stack {
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .choice-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        inline-size: 100%;
+        min-block-size: 50px;
+        padding: 0.8rem 1rem;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        text-align: start;
+        font-size: 0.97rem;
+        font-weight: 500;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .choice-card:hover:not(:disabled) {
+        border-color: var(--ink-muted);
+        background: var(--surface-subtle);
+      }
+
+      .choice-card[aria-pressed="true"] {
+        border-color: var(--blue);
+        background: var(--blue-soft);
+        font-weight: 600;
+      }
+
+      .choice-card.is-correct {
+        border-color: var(--green);
+        background: var(--green-soft);
+        color: var(--ink);
+      }
+
+      .choice-card.is-wrong {
+        border-color: var(--red);
+        background: var(--red-soft);
+        color: var(--ink);
+      }
+
+      .choice-key {
+        inline-size: 1.7rem;
+        block-size: 1.7rem;
+        flex: none;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-subtle);
+        display: grid;
+        place-items: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .choice-card[aria-pressed="true"] .choice-key {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--surface);
+      }
+
+      .choice-card.is-correct .choice-key {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--surface);
+      }
+
+      .choice-card.is-wrong .choice-key {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--surface);
+      }
+
+      .text-input,
+      .text-area,
+      .select-input {
+        inline-size: 100%;
+        padding: 0.75rem 0.95rem;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      .text-input:focus,
+      .text-area:focus,
+      .select-input:focus {
+        border-color: var(--blue);
+      }
+
+      .inline-sentence {
+        font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+        line-height: 1.85;
+        font-weight: 500;
+      }
+
+      .inline-chunk {
+        display: inline-flex;
+        align-items: baseline;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+
+      .inline-slot {
+        inline-size: 3.2ch;
+        min-inline-size: 2.9ch;
+        padding: 0.08rem 0.22rem;
+        margin-inline-start: 2px;
+        border: 1.5px dashed var(--line-strong, #c8c4b8);
+        border-radius: 6px;
+        background: var(--bg-soft, #f3f1eb);
+        color: var(--ink);
+        font-weight: 700;
+        text-align: center;
+        transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+      }
+
+      .inline-slot.is-active,
+      .inline-slot:focus {
+        outline: none;
+        border: 2px solid var(--blue);
+        background: var(--blue-soft);
+        color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      }
+
+      .inline-slot.is-correct {
+        border: 2px solid var(--green);
+        background: var(--green-soft);
+        color: var(--green);
+        box-shadow: none;
+      }
+
+      .inline-slot.is-wrong {
+        border: 2px solid var(--red);
+        background: var(--red-soft);
+        color: var(--red);
+        box-shadow: none;
+      }
+
+      .dual-slot {
+        inline-size: auto;
+        min-inline-size: 8.5ch;
+        max-inline-size: 14ch;
+        margin-inline: 0.25rem;
+        padding: 0.15rem 0.5rem;
+        border: 1.5px solid var(--blue-border);
+        border-block-end: 2.5px solid var(--blue);
+        border-radius: 6px;
+        background: var(--blue-soft);
+        color: var(--ink);
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .dual-slot.is-correct {
+        border-color: var(--green);
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .dual-slot.is-wrong {
+        border-color: var(--red);
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .umlaut-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .umlaut-label {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        margin-inline-end: 0.25rem;
+      }
+
+      .umlaut-btn {
+        min-inline-size: 34px;
+        min-block-size: 34px;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-subtle);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .umlaut-btn:hover {
+        background: var(--surface-muted);
+      }
+
+      .sheet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-start: 0.35rem;
+      }
+
+      .sheet-actions-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      /* Responsive Table Pattern */
+      .table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        container-type: inline-size;
+      }
+
+      .data-table {
+        inline-size: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.9rem;
+      }
+
+      .data-table caption {
+        text-align: start;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.85rem 1rem 0.6rem;
+        background: var(--surface);
+        border-block-end: 1px solid var(--border);
+      }
+
+      .data-table thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        background: var(--surface-subtle);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-align: start;
+        padding: 0.65rem 0.85rem;
+        border-block-end: 1px solid var(--border-strong);
+        text-wrap: balance;
+      }
+
+      .data-table tbody th,
+      .data-table tbody td {
+        padding: 0.65rem 0.85rem;
+        border-block-end: 1px solid var(--border);
+        text-align: start;
+        vertical-align: top;
+      }
+
+      .data-table tbody tr:last-child th,
+      .data-table tbody tr:last-child td {
+        border-block-end: 0;
+      }
+
+      .data-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        background: var(--surface);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .cell-box5 {
+        background: var(--blue-soft);
+        color: var(--ink);
+      }
+
+      .cell-signal {
+        background: var(--ochre-soft);
+        color: var(--ink);
+      }
+
+      .cell-tag {
+        display: inline-block;
+        margin-inline-start: 0.3rem;
+        padding: 0.05rem 0.35rem;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        border: 1px solid currentColor;
+      }
+
+      .cell-tag--5box { color: var(--blue); }
+      .cell-tag--out { color: var(--ink-muted); }
+      .cell-tag--sig { color: var(--ochre); }
+
+      @container (width < 520px) {
+        .data-table--stackable,
+        .data-table--stackable thead,
+        .data-table--stackable tbody,
+        .data-table--stackable tr,
+        .data-table--stackable th,
+        .data-table--stackable td {
+          display: block;
+        }
+
+        .data-table--stackable caption {
+          display: block;
+        }
+
+        .data-table--stackable thead {
+          display: none;
+        }
+
+        .data-table--stackable tbody tr {
+          border-block-end: 1px solid var(--border-strong);
+        }
+
+        .data-table--stackable tbody tr:last-child {
+          border-block-end: 0;
+        }
+
+        .data-table--stackable tbody th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background: var(--surface-subtle);
+          border-block-end: 1px solid var(--border);
+        }
+
+        .data-table--stackable tbody td {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 0.75rem;
+        }
+
+        .data-table--prose tbody td {
+          display: grid;
+          justify-content: stretch;
+          gap: 0.25rem;
+        }
+
+        .data-table--stackable tbody td[data-col]::before {
+          content: attr(data-col) ": ";
+          font-weight: 700;
+          color: var(--ink-muted);
+          font-size: 0.8rem;
+          flex: none;
+        }
+      }
+
+      /* Native Modal Dialog */
+      dialog.profile-dialog {
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 0;
+        inline-size: min(36rem, calc(100dvw - 1.5rem));
+        max-block-size: calc(100dvh - 2rem);
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 24px 60px rgb(20 20 20 / 0.22);
+      }
+
+      dialog.profile-dialog:modal {
+        overscroll-behavior: contain;
+      }
+
+      dialog.profile-dialog::backdrop {
+        background: rgb(20 20 20 / 0.48);
+        backdrop-filter: blur(2px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+
+      .dialog-shell {
+        display: grid;
+        gap: 1.15rem;
+        padding: clamp(1.25rem, 3vw, 1.75rem);
+      }
+
+      .dialog-header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .dialog-json-box {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        line-height: 1.45;
+        min-block-size: 11rem;
+        resize: vertical;
+      }
+    }
+
+    @layer modes {
+      /* Learn: 5-Box Matrix interactive grid */
+      .box5-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+
+      @media (max-width: 560px) {
+        .box5-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .box5-cell {
+        padding: 0.65rem 0.55rem;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        text-align: start;
+        display: grid;
+        gap: 0.2rem;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .box5-cell.is-inside {
+        background: var(--blue-soft);
+        border-color: var(--blue-border);
+      }
+
+      .box5-cell.is-selected {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 1px var(--ink);
+      }
+
+      .box5-meta {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--ink-muted);
+      }
+
+      .box5-phrase {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .box5-ending {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--blue);
+      }
+
+      .box5-cell:not(.is-inside) .box5-ending {
+        color: var(--ochre);
+      }
+
+      /* Learn: Flip Cards */
+      .flip-pair {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .flip-pair {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .flip-card {
+        display: grid;
+        inline-size: 100%;
+        min-block-size: 14.5rem;
+        padding: 0;
+        border: 0;
+        perspective: 900px;
+        text-align: start;
+      }
+
+      .flip-card-inner {
+        display: grid;
+        inline-size: 100%;
+        block-size: 100%;
+        transform-style: preserve-3d;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .flip-card-inner {
+          transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+      }
+
+      .flip-card[aria-pressed="true"] .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-face {
+        grid-area: 1 / 1;
+        backface-visibility: hidden;
+        padding: 1.25rem;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border-strong);
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.85rem;
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .flip-face--front:hover {
+        border-color: var(--blue);
+      }
+
+      .flip-face--back {
+        transform: rotateY(180deg);
+        background: var(--blue-soft);
+        border-color: var(--blue);
+      }
+
+      .flip-face--back.is-right {
+        background: var(--ochre-soft);
+        border-color: var(--ochre-accent);
+      }
+
+      .flip-word {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .flip-cue {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--blue);
+      }
+
+      .flip-face--back.is-right .flip-cue {
+        color: var(--ochre);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flip-card[aria-pressed="true"] .flip-card-inner {
+          transform: none;
+        }
+        .flip-face--back {
+          transform: none;
+        }
+        .flip-card[aria-pressed="false"] .flip-face--back {
+          display: none;
+        }
+        .flip-card[aria-pressed="true"] .flip-face--front {
+          display: none;
+        }
+      }
+
+      /* Learn: Live Case Decoder */
+      .decoder-controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: 0.75rem;
+      }
+
+      .field-group {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .field-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .decoder-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+        gap: 0.6rem;
+      }
+
+      .decoder-step {
+        padding: 0.75rem 0.85rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface-subtle);
+        display: grid;
+        gap: 0.2rem;
+      }
+
+      .decoder-output {
+        padding: 1.15rem 1.25rem;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--blue);
+        background: var(--blue-soft);
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .decoder-phrase {
+        font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+        font-weight: 700;
+      }
+
+      .hl-art {
+        color: var(--blue);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .hl-adj {
+        color: var(--ochre);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Video frame */
+      .video-frame {
+        inline-size: 100%;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--ink);
+      }
+
+      .video-player {
+        display: block;
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        block-size: auto;
+        background: var(--ink);
+      }
+
+      /* Drill Wortkasten */
+      .wortkasten {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding: 0.9rem;
+        border-radius: var(--radius-md);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+      }
+
+      .word-chip {
+        min-block-size: 38px;
+        padding: 0.35rem 0.8rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .word-chip:hover {
+        border-color: var(--blue);
+        background: var(--blue-soft);
+      }
+
+      .word-chip[aria-pressed="true"] {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--surface);
+      }
+
+      /* Read: Trap Radar highlight */
+      .trap-mark {
+        background: var(--ochre-soft);
+        color: var(--ochre);
+        border-block-end: 2px solid var(--ochre-accent);
+        padding-inline: 0.15em;
+        border-radius: 3px;
+        font-weight: 700;
+      }
+
+      .passage-body {
+        font-size: 1.03rem;
+        line-height: 1.7;
+      }
+
+      /* Email Rubric */
+      .rubric-list {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .rubric-item {
+        display: flex;
+        align-items: start;
+        gap: 0.55rem;
+        font-size: 0.875rem;
+        padding: 0.45rem 0.65rem;
+        border-radius: var(--radius-sm);
+        background: var(--surface-subtle);
+      }
+
+      .rubric-item.is-pass {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .rubric-item.is-warn {
+        background: var(--ochre-soft);
+        color: var(--ochre);
+      }
+
+      .rubric-item.is-fail {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .model-box {
+        white-space: pre-wrap;
+        font-size: 0.94rem;
+        line-height: 1.65;
+        padding: 1rem 1.15rem;
+        border-radius: var(--radius-md);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-strong);
+      }
+
+      /* Mock Timer */
+      .timer-pill {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.92rem;
+        font-weight: 700;
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--radius-pill);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+      }
+
+      .timer-pill.is-low {
+        background: var(--ochre-soft);
+        border-color: var(--ochre-accent);
+        color: var(--ochre);
+      }
+
+      /* Review: Weakness map & Checklist */
+      .weakness-list {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .weakness-card {
+        padding: 1rem 1.1rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface-subtle);
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .checklist-item {
+        display: flex;
+        align-items: start;
+        gap: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        cursor: pointer;
+      }
+
+      .checklist-item input[type="checkbox"] {
+        inline-size: 1.2rem;
+        block-size: 1.2rem;
+        margin-block-start: 0.15rem;
+        accent-color: var(--blue);
+        flex: none;
+      }
+
+      .checklist-item:has(:checked) {
+        background: var(--green-soft);
+        border-color: var(--green-border);
+      }
+
+      details.disclosure {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-subtle);
+        padding: 0.75rem 1rem;
+      }
+
+      details.disclosure > summary {
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+
+      details.disclosure[open] > summary {
+        margin-block-end: 0.6rem;
+      }
+    }
+
+    @layer utilities {
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link:focus {
+        position: fixed;
+        inset-block-start: 0.5rem;
+        inset-inline-start: 0.5rem;
+        z-index: 50;
+        padding: 0.6rem 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--ink);
+        color: var(--surface);
+        font-weight: 700;
+      }
+
+      .muted {
+        color: var(--ink-muted);
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+      }
+
+      .stack-sm {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .stack-md {
+        display: grid;
+        gap: 0.95rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mode-btn[aria-current="page"]::after {
+        border-block-end-color: Highlight;
+      }
+      .pill-btn[aria-pressed="true"],
+      .btn-primary,
+      .word-chip[aria-pressed="true"] {
+        border: 2px solid ButtonText;
+      }
+      .choice-card[aria-pressed="true"],
+      .box5-cell.is-selected {
+        outline: 2px solid Highlight;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-stage" class="skip-link visually-hidden">Skip to study content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">A2</span>
+        <div class="brand-meta">
+          <span class="brand-title" id="brand-title">Guided Studio</span>
+          <span class="brand-learner" id="learner-badge">Khoi · Netzwerk neu A2.1 — Finals</span>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Study modes">
+        <ul class="mode-list" id="mode-list">
+          <li><button type="button" class="mode-btn" data-mode="learn" aria-current="page">Learn</button></li>
+          <li><button type="button" class="mode-btn" data-mode="drill">Drill</button></li>
+          <li><button type="button" class="mode-btn" data-mode="read">Read</button></li>
+          <li><button type="button" class="mode-btn" data-mode="email">Email</button></li>
+          <li><button type="button" class="mode-btn" data-mode="mock">Mock</button></li>
+          <li><button type="button" class="mode-btn" data-mode="review">Review</button></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="open-profile-btn" class="btn-secondary btn-compact">Load Profile</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-stage" class="stage" tabindex="-1"></main>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="profile-dialog" class="profile-dialog" closedby="any" aria-labelledby="profile-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div class="stack-sm">
+          <h1 id="profile-dialog-title">Load Learner Profile</h1>
+          <p class="muted">Upload or paste any learner profile JSON. The schema validator verifies all drills, readings, and mock sets before hot-reloading.</p>
+        </div>
+        <button type="button" id="close-profile-btn" class="btn-secondary btn-compact" aria-label="Close dialog">Close</button>
+      </div>
+
+      <div class="field-group">
+        <label for="profile-file-input" class="field-label">Upload JSON file</label>
+        <input id="profile-file-input" type="file" accept=".json,application/json" class="text-input" autofocus>
+      </div>
+
+      <div class="field-group">
+        <label for="profile-json-textarea" class="field-label">Or paste / inspect profile JSON</label>
+        <textarea id="profile-json-textarea" class="text-area dialog-json-box" spellcheck="false" aria-describedby="profile-validation-box"></textarea>
+      </div>
+
+      <div id="profile-validation-box" class="callout callout--blue" role="status" aria-live="polite" hidden></div>
+
+      <div class="sheet-actions">
+        <button type="button" id="reset-profile-btn" class="btn-secondary btn-compact">Restore Embedded Default</button>
+        <div class="sheet-actions-group">
+          <form method="dialog">
+            <button type="submit" value="cancel" class="btn-secondary">Cancel</button>
+          </form>
+          <button type="button" id="apply-profile-btn" class="btn-primary">Validate &amp; Load</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script id="learner-profile" type="application/json">
+{
+  "schema_version": "1.0",
+  "learner": {
+    "name": "Khoi",
+    "exam_label": "Netzwerk neu A2.1 — Finals",
+    "focus_summary": "Gender+Case before endings, weil vs. denn word order, wenn vs. dass, als vs. wie, and Task 7 emails.",
+    "priority_categories": ["endings", "connectors", "vergleiche", "gefuehle", "hoeflich"],
+    "weakness_map": [
+      { "rank": 1, "id": "endings", "bug": "Guessing ending before locking Gender + Case", "evidence": "d[er] schwarz[e] Rock · mit d[em] Bluse · ein[e] Büro", "fix": "Lock Gender (der/das/die) + Case Trigger first → 5-Box / Signal-Transfer" },
+      { "rank": 2, "id": "connectors", "bug": "weil vs. denn & wenn vs. dass confusion", "evidence": "wenn after finden · flipped Wenn cause/effect · leihen mal?", "fix": "denn = Verb-2 · weil/dass/wenn = Verb-End · Wenn …, VERB SUBJ" },
+      { "rank": 3, "id": "vergleiche", "bug": "als vs. wie flipped + comparative forms", "evidence": "schwester wie · internationaller als · Hauptschule", "fix": "als = anders (-er) · wie = Zwilling (base form) · Gymnasium → Abitur" },
+      { "rank": 4, "id": "reading", "bug": "Reading MC keyword/negation trap", "evidence": "Matched Erfahrung, missed nicht nötig", "fix": "Circle nicht/kein/nie/nur; match paraphrases (Sa+So = Wochenende)" },
+      { "rank": 5, "id": "email", "bug": "Task 7 Email: missed bullet + modal/dass bugs", "evidence": "Missed arrival time · habst · will komme · Beste,", "fix": "Hit all 3 bullets · , dass … Verb · 1 modal + 1 infinitive · Liebe Grüße" }
+    ]
+  },
+  "connector_matrix": [
+    {
+      "pair": "weil vs. denn (Reason)",
+      "left": { "word": "weil", "syntax": "Nebensatz (Verb at END)", "example": "Lea kann nicht kommen, weil sie ihren Vater besucht.", "source_page": "A2.1 p.12" },
+      "right": { "word": "denn", "syntax": "Hauptsatz (Position 0 → Verb in Pos 2)", "example": "Ich finde den Film super, denn ich habe viel gelacht.", "source_page": "A2.1 p.35" },
+      "failure_mode": "Syntactic word-order flip: students put verb at the end after 'denn' or keep verb in Pos 2 after 'weil'."
+    },
+    {
+      "pair": "wenn vs. dass (Condition vs. Fact)",
+      "left": { "word": "wenn", "syntax": "Condition/Time (Verb-End; Verb-Comma-Verb when first)", "example": "Wenn meine Freundin wegfährt, bin ich traurig.", "source_page": "A2.1 p.46" },
+      "right": { "word": "dass", "syntax": "Fact/Opinion after finden/denken/hoffen (Verb-End)", "example": "Ich finde es toll, dass man Freunde schnell informieren kann.", "source_page": "A2.1 p.32" },
+      "failure_mode": "Semantic confusion: using 'wenn' after opinion verbs ('Ich finde es gut, wenn…') instead of 'dass'."
+    },
+    {
+      "pair": "als vs. wie (Comparison)",
+      "left": { "word": "als", "syntax": "Unequal comparison (always with Komparativ -er)", "example": "Das Tablet ist praktischer als der Laptop.", "source_page": "A2.1 p.37" },
+      "right": { "word": "wie", "syntax": "Equal comparison (genauso/nicht so + base form)", "example": "Der Laptop ist genauso praktisch wie das Tablet.", "source_page": "A2.1 p.37" },
+      "failure_mode": "Reversed pairing: attaching 'wie' to -er or adding -er inside 'genauso … wie'."
+    }
+  ],
+  "gefuehle_bank": [
+    "aufgeregt", "begeistert", "enttäuscht", "genervt", "glücklich",
+    "nervös", "sauer", "stolz", "traurig", "zufrieden"
+  ],
+  "drills": [
+    { "id": "e1", "cat": "endings", "type": "inline", "label": "Ch. 5 · Akkusativ m. (der Rock)", "grammar": { "art": "def", "case": "akk", "gen": "m" }, "parts": ["Ich kaufe ", { "pre": "d", "ans": "en", "role": "art" }, " ", { "pre": "schwarz", "ans": "en", "role": "adj" }, " Rock."], "diag": "\"kaufen\" triggers Akkusativ Maskulin (der Rock → den) → outside 5-box → den schwarzen Rock." },
+    { "id": "e2", "cat": "endings", "type": "inline", "label": "Ch. 5 · mit + Dativ f. (die Bluse)", "grammar": { "art": "def", "case": "dat", "gen": "f" }, "parts": ["Sie trägt das Hemd mit ", { "pre": "d", "ans": "er", "role": "art" }, " ", { "pre": "weiß", "ans": "en", "role": "adj" }, " Bluse."], "diag": "\"mit\" ALWAYS triggers Dativ! die Bluse → der, and ALL Dativ adjectives end in -en → mit der weißen Bluse." },
+    { "id": "e3", "cat": "endings", "type": "inline", "label": "Ch. 5 · Nominativ n. (das Essen)", "grammar": { "art": "def", "case": "nom", "gen": "n" }, "parts": [{ "pre": "D", "ans": "as", "role": "art" }, " ", { "pre": "lecker", "ans": "e", "role": "adj" }, " Essen ist wirklich super!"], "diag": "das Essen (Nom. n.) sits INSIDE the 5 core boxes → das leckere Essen." },
+    { "id": "e4", "cat": "endings", "type": "inline", "label": "Ch. 5 · aus + Dativ Pl. (die Zutaten)", "grammar": { "art": "def", "case": "dat", "gen": "p" }, "parts": ["Der Koch macht aus ", { "pre": "d", "ans": "en", "role": "art" }, " ", { "pre": "frisch", "ans": "en", "role": "adj" }, " Zutaten eine Suppe."], "diag": "\"aus\" triggers Dativ Plural → den frischen Zutaten." },
+    { "id": "e5", "cat": "endings", "type": "inline", "label": "Ch. 6 · Nominativ n. (das Büro)", "grammar": { "art": "indef", "case": "nom", "gen": "n" }, "parts": ["Das ist ", { "pre": "ein", "ans": "-", "role": "art" }, " ", { "pre": "groß", "ans": "es", "role": "adj" }, " Büro."], "diag": "Signal Transfer: das Büro is Neutrum. \"ein\" has zero ending, so the adjective steals -es → ein großes Büro." },
+    { "id": "e6", "cat": "endings", "type": "inline", "label": "Ch. 6 · Akkusativ m. (der Job)", "grammar": { "art": "indef", "case": "akk", "gen": "m" }, "parts": ["Ich suche ", { "pre": "ein", "ans": "en", "role": "art" }, " ", { "pre": "neu", "ans": "en", "role": "adj" }, " Job in Wien."], "diag": "\"suchen\" triggers Akkusativ Maskulin (der Job) → einen neuen Job." },
+    { "id": "e7", "cat": "endings", "type": "inline", "label": "Ch. 6 · Nominativ m. (der Klassiker)", "grammar": { "art": "indef", "case": "nom", "gen": "m" }, "parts": ["Das Konzert ist ", { "pre": "ein", "ans": "-", "role": "art" }, " ", { "pre": "bekannt", "ans": "er", "role": "adj" }, " Klassiker."], "diag": "Signal Transfer: der Klassiker is Maskulin. \"ein\" has zero ending → steals -er → ein bekannter Klassiker." },
+    { "id": "e8", "cat": "endings", "type": "inline", "label": "Ch. 6 · Dativ n. (das Fahrrad)", "grammar": { "art": "poss", "case": "dat", "gen": "n" }, "parts": ["Ich fahre mit ", { "pre": "mein", "ans": "em", "role": "art" }, " ", { "pre": "neu", "ans": "en", "role": "adj" }, " Fahrrad zur Arbeit."], "diag": "\"mit\" triggers Dativ Neutrum → meinem. ALL Dativ adjectives end in -en (never neuer!) → meinem neuen Fahrrad." },
+    { "id": "e9", "cat": "endings", "type": "inline", "label": "Ch. 5–6 · ohne + Akkusativ m. (der Ausweis)", "grammar": { "art": "poss", "case": "akk", "gen": "m" }, "parts": ["Ohne ", { "pre": "mein", "ans": "en", "role": "art" }, " ", { "pre": "gültig", "ans": "en", "role": "adj" }, " Ausweis darf ich nicht reisen."], "diag": "\"ohne\" ALWAYS triggers Akkusativ! der Ausweis → meinen gültigen Ausweis." },
+    { "id": "e10", "cat": "endings", "type": "inline", "label": "Ch. 6 · Dativ f. (die Band)", "grammar": { "art": "indef", "case": "dat", "gen": "f" }, "parts": ["Wir arbeiten mit ", { "pre": "ein", "ans": "er", "role": "art" }, " ", { "pre": "toll", "ans": "en", "role": "adj" }, " Band zusammen."], "diag": "\"mit\" triggers Dativ Feminin (die Band → einer) + ALL Dativ -en → einer tollen Band." },
+    { "id": "e11", "cat": "endings", "type": "inline", "label": "Ch. 6 · Possessiv Dativ Pl. (die Freunde)", "grammar": { "art": "poss", "case": "dat", "gen": "p" }, "parts": ["Am Samstag fahre ich zu ", { "pre": "mein", "ans": "en", "role": "art" }, " ", { "pre": "nett", "ans": "en", "role": "adj" }, " Freunden."], "diag": "\"zu\" triggers Dativ Plural → meinen netten Freunden (Plural with article = always -en)." },
+    { "id": "e12", "cat": "endings", "type": "inline", "label": "Ch. 6 · Plural ohne Artikel (die Preise)", "grammar": { "art": "zero", "case": "akk", "gen": "p" }, "parts": ["In diesem Geschäft gibt es ", { "pre": "günstig", "ans": "e", "role": "adj" }, " Preise!"], "diag": "Plural WITHOUT an article steals -e from \"die\" in Nom/Akk → günstige Preise." },
+
+    { "id": "c1", "cat": "connectors", "type": "choice", "label": "Ch. 1 · weil vs. denn (p.12 / p.35)", "prompt": "Lea kann nicht kommen, ___ sie ihren Vater besucht.", "options": ["weil", "denn"], "correct": "weil", "syntax_rule": "verb_end", "source_page": "p.12", "diag": "Verb \"besucht\" is at the VERY END → subordinate clause → \"weil\" (never \"denn\")." },
+    { "id": "c2", "cat": "connectors", "type": "choice", "label": "Ch. 3 · denn vs. weil (p.35)", "prompt": "Ich finde den Film super, ___ ich habe viel gelacht.", "options": ["denn", "weil"], "correct": "denn", "syntax_rule": "verb_2", "source_page": "p.35", "diag": "Verb \"habe\" stays in Position 2 (after \"ich\") → Position-0 coordinator → \"denn\"!" },
+    { "id": "c3", "cat": "connectors", "type": "text", "label": "Ch. 1 · weil Rewrite (p.12)", "prompt": "Verbinden Sie mit <strong>weil</strong>: <em>Er kommt nicht mit. Er muss arbeiten.</em>", "placeholder": "Er kommt nicht mit, weil …", "answers": ["Er kommt nicht mit, weil er arbeiten muss."], "syntax_rule": "verb_end", "source_page": "p.12", "diag": "With \"weil\", move conjugated modal \"muss\" to the absolute end: \"Er kommt nicht mit, weil er arbeiten muss.\"" },
+    { "id": "c4", "cat": "connectors", "type": "text", "label": "Ch. 4 · denn Rewrite (p.51)", "prompt": "Verbinden Sie mit <strong>denn</strong>: <em>Die Party ist billiger. Wir haben nicht viel Geld.</em>", "placeholder": "Die Party ist billiger, denn …", "answers": ["Die Party ist billiger, denn wir haben nicht viel Geld."], "syntax_rule": "verb_2", "source_page": "p.51", "diag": "With \"denn\" (Position 0), keep normal word order (Verb in Position 2): \"Die Party ist billiger, denn wir haben nicht viel Geld.\"" },
+    { "id": "c5", "cat": "connectors", "type": "text", "label": "Ch. 4 · wenn at Start (p.46)", "prompt": "Verbinden Sie mit <strong>Wenn</strong> am Anfang: <em>Es regnet. Ich bleibe zu Hause.</em>", "placeholder": "Wenn …", "answers": ["Wenn es regnet, bleibe ich zu Hause.", "Wenn es regnet, dann bleibe ich zu Hause."], "syntax_rule": "verb_comma_verb", "source_page": "p.46", "diag": "Verb-Comma-Verb: after \"Wenn es regnet,\", the verb \"bleibe\" comes immediately: \"Wenn es regnet, bleibe ich zu Hause.\"" },
+    { "id": "c6", "cat": "connectors", "type": "text", "label": "Ch. 3 · dass Opinion (p.32)", "prompt": "Verbinden Sie mit <strong>dass</strong>: <em>Ich finde es gut: Man kann alle Abschlüsse machen.</em>", "placeholder": "Ich finde es gut, dass …", "answers": ["Ich finde es gut, dass man alle Abschlüsse machen kann."], "syntax_rule": "verb_end", "source_page": "p.32", "diag": "After opinion verbs (finden/denken/hoffen), use \"dass\" + comma + verb at end: \"Ich finde es gut, dass man alle Abschlüsse machen kann.\"" },
+    { "id": "c7", "cat": "connectors", "type": "text", "label": "Ch. 4 · wenn Separable Verb (p.46)", "prompt": "Verbinden Sie mit <strong>Wenn</strong> am Anfang: <em>Meine Freundin fährt weg. Ich bin traurig.</em>", "placeholder": "Wenn …", "answers": ["Wenn meine Freundin wegfährt, bin ich traurig.", "Wenn meine Freundin wegfährt, dann bin ich traurig."], "syntax_rule": "verb_comma_verb", "source_page": "p.46", "diag": "Separable verb \"wegfahren\" rejoins as \"wegfährt\" at the end, followed by Verb-Comma-Verb: \"Wenn meine Freundin wegfährt, bin ich traurig.\"" },
+    { "id": "c8", "cat": "connectors", "type": "text", "label": "Ch. 3 · dass Separable Verb (p.32)", "prompt": "Verbinden Sie mit <strong>dass</strong>: <em>Ich möchte: Sie ruft mich an.</em>", "placeholder": "Ich möchte, dass …", "answers": ["Ich möchte, dass sie mich anruft."], "syntax_rule": "verb_end", "source_page": "p.32", "diag": "Separable verb \"anrufen\" stays together at the end: \"Ich möchte, dass sie mich anruft.\"" },
+    { "id": "c9", "cat": "connectors", "type": "choice", "label": "Ch. 3–4 · wenn vs. dass", "prompt": "Ich hoffe, ___ du am Samstag Zeit hast.", "options": ["dass", "wenn"], "correct": "dass", "syntax_rule": "verb_end", "source_page": "p.37", "diag": "After \"hoffen / denken / finden / hören\", use \"dass\" (fact/wish), never \"wenn\"." },
+    { "id": "c10", "cat": "connectors", "type": "choice", "label": "Ch. 4 · weil vs. wenn (p.47)", "prompt": "Leider können wir nicht kommen, ___ wir im Urlaub sind.", "options": ["weil", "wenn"], "correct": "weil", "syntax_rule": "verb_end", "source_page": "p.47", "diag": "Giving a concrete reason (because) → \"weil\" (Pia & Jan's wedding card, p.47)." },
+
+    { "id": "v1", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Komparativ + als/wie", "prompt": "Mathe ist ___ (schwer) ___ Englisch.", "blanks": [["schwerer", "Komparativ"], ["als", "als / wie"]], "diag": "Unequal comparison = Komparativ (schwerer, not Schwester!) + \"als\" (a = anders)." },
+    { "id": "v2", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Gleichheit (p.37)", "prompt": "Deutsch ist genauso ___ (interessant) ___ Geschichte.", "blanks": [["interessant", "Grundform"], ["wie", "als / wie"]], "diag": "\"genauso … wie\" uses the base form WITHOUT -er!" },
+    { "id": "v3", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Unregelmäßig (p.37)", "prompt": "Ein Tablet ist ___ (gut) ___ ein schwerer Laptop.", "blanks": [["besser", "Komparativ"], ["als", "als / wie"]], "diag": "Irregular comparative: gut → besser (never guter) + als." },
+    { "id": "v4", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Umlaut (p.37)", "prompt": "Die Realschule dauert ___ (kurz) ___ das Gymnasium.", "blanks": [["kürzer", "Komparativ"], ["als", "als / wie"]], "diag": "Short adjective with umlaut: kurz → kürzer + als." },
+    { "id": "v5", "cat": "vergleiche", "type": "choice", "label": "Ch. 2 · Schultypen (p.25)", "prompt": "Welcher Schultyp dauert 8 Jahre und endet direkt mit dem Abitur?", "options": ["Gymnasium", "Hauptschule", "Realschule"], "correct": "Gymnasium", "diag": "Gymnasium (8 J.) → Abitur → Universität. Hauptschule (5 J.) → Hauptschulabschluss." },
+    { "id": "v6", "cat": "vergleiche", "type": "choice", "label": "Ch. 2 · Schultypen (p.25)", "prompt": "In welchem Schultyp kann man alle Abschlüsse machen?", "options": ["Gesamtschule", "Grundschule", "Hauptschule"], "correct": "Gesamtschule", "diag": "In der Gesamtschule (p.25) sind Hauptschulabschluss, Realschulabschluss und Abitur möglich." },
+
+    { "id": "g1", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.45)", "prompt": "Lena hat morgen ihre Führerscheinprüfung. Sie ist sehr ___.", "answers": ["nervös", "aufgeregt"], "diag": "Vor einer Prüfung ist man \"nervös\" oder \"aufgeregt\"." },
+    { "id": "g2", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.45)", "prompt": "Max hat den Marathon gewonnen. Er ist sehr ___ auf seine Medaille.", "answers": ["stolz"], "diag": "Nach einem Erfolg mit \"auf\" passt \"stolz\"." },
+    { "id": "g3", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.46)", "prompt": "Der Bus kommt jeden Tag 20 Minuten zu spät. Anna ist total ___.", "answers": ["genervt", "sauer"], "diag": "Bei Verspätung/Warten im Regen ist man \"genervt\" oder \"sauer\"." },
+    { "id": "g4", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle", "prompt": "Julia wollte ans Meer fahren, aber es regnet die ganze Woche. Sie ist ___.", "answers": ["enttäuscht", "traurig"], "diag": "Wenn ein Plan nicht klappt, ist man \"enttäuscht\" oder \"traurig\"." },
+    { "id": "g5", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle", "prompt": "Das Konzert der Band war fantastisch! Alle Fans waren ___.", "answers": ["begeistert", "glücklich"], "diag": "Von einem tollen Konzert ist man \"begeistert\"." },
+    { "id": "g6", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.46)", "prompt": "Meine beste Freundin fährt weg. Ich bin sehr ___.", "answers": ["traurig"], "diag": "Abschied von Freunden → \"traurig\"." },
+    { "id": "g7", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.52)", "prompt": "Mein Kollege hilft überhaupt nicht. Ich bin ___.", "answers": ["sauer", "genervt"], "diag": "Wenn man sich ärgert, ist man \"sauer\"." },
+    { "id": "g8", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle", "prompt": "Die Prüfung war okay und mein Job gefällt mir gut. Ich bin ___.", "answers": ["zufrieden", "glücklich"], "diag": "Ruhig positiv mit dem Ergebnis → \"zufrieden\"." },
+
+    { "id": "h1", "cat": "hoeflich", "type": "choice", "label": "Ch. 5 · Höflichkeit (p.63)", "prompt": "„Hören Sie auf! Geben Sie mir jetzt sofort mein Geld!“", "options": ["höflich", "unhöflich"], "correct": "unhöflich", "diag": "Imperativ + \"sofort!\" ist unhöflich." },
+    { "id": "h2", "cat": "hoeflich", "type": "choice", "label": "Ch. 5 · Höflichkeit (p.63)", "prompt": "„Entschuldigung, könnten Sie mir bitte kurz die Durchwahl geben?“", "options": ["höflich", "unhöflich"], "correct": "höflich", "diag": "\"Entschuldigung + könnten Sie + bitte\" = sehr höflich." },
+    { "id": "h3", "cat": "hoeflich", "type": "text", "label": "Ch. 5 · könnte (du, p.59)", "prompt": "Schreiben Sie höflich: <em>mir dein Handy kurz leihen / du / mal</em>", "placeholder": "Könntest …", "answers": ["Könntest du mir mal kurz dein Handy leihen?", "Könntest du mir kurz mal dein Handy leihen?", "Könntest du mir bitte mal kurz dein Handy leihen?"], "syntax_rule": "infinitive_last", "diag": "Particles (mal/kurz) stay BEFORE the final infinitive: \"Könntest du mir mal kurz dein Handy leihen?\"" },
+    { "id": "h4", "cat": "hoeflich", "type": "text", "label": "Ch. 5 · könnte (Sie, p.59)", "prompt": "Schreiben Sie höflich: <em>etwas für mich ausdrucken / Sie / bitte</em>", "placeholder": "Könnten …", "answers": ["Könnten Sie bitte etwas für mich ausdrucken?", "Könnten Sie etwas für mich bitte ausdrucken?"], "syntax_rule": "infinitive_last", "diag": "Separable verb \"ausdrucken\" stays joined at the absolute end: \"Könnten Sie bitte etwas für mich ausdrucken?\"" }
+  ],
+  "reading_sets": [
+    {
+      "id": "r1",
+      "title": "Text 1 (Ch. 6, S. 68): Vom Büro zum eigenen Laden — Marlies Haunstein",
+      "passage": "Marlies Haunstein hat Englisch studiert und fast 20 Jahre als Übersetzerin in einer Firma gearbeitet. Vor zwei Jahren wurde sie arbeitslos. Dann hatte sie eine Idee: Sie hat ein eigenes Geschäft eröffnet – dort verkauft sie Lebensmittel ohne Plastik. Jetzt hat sie keinen Chef mehr, aber sie trägt ein größeres finanzielles Risiko. Bald wird sie 45 Jahre alt und möchte ihren Laden bis zur Rente behalten.",
+      "questions": [
+        { "q": "1. Warum hat Marlies Haunstein ihren eigenen Laden eröffnet?", "opts": ["a) Weil sie fast 20 Jahre keine Arbeit hatte.", "b) Weil sie ihren Job verloren hat und eine neue Idee hatte.", "c) Weil sie kein Englisch mehr sprechen wollte."], "correct": 1, "why": "\"20 Jahre\" war ihre Zeit als Übersetzerin (a). Richtig ist b (wurde arbeitslos → hatte eine Idee)." },
+        { "q": "2. Was stimmt über ihre aktuelle Arbeit?", "opts": ["a) Sie arbeitet heute ohne Chef, hat aber mehr Risiko mit Geld.", "b) Sie verkauft bald keine Lebensmittel mehr, weil sie in Rente geht.", "c) Sie möchte mit 45 Jahren wieder als Übersetzerin arbeiten."], "correct": 0, "why": "\"keinen Chef mehr\" + \"größeres finanzielles Risiko\" = Option a." }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Text 2 (Ch. 6, S. 68): Vom Operationssaal in den Lkw — Dr. Markus Studer",
+      "passage": "Dr. Markus Studer hat in Zürich Medizin studiert und war 25 Jahre ein sehr erfolgreicher Herzchirurg und Oberarzt. Aber schon als Kind hatte er einen Traum: Er wollte Lkw-Fahrer werden. Jetzt ist er Fernfahrer und liebt die Freiheit auf der Straße. Er verdient weniger Geld als früher, aber er ist glücklich. Später möchte er vielleicht Busfahrer werden.",
+      "questions": [
+        { "q": "1. Was macht Dr. Markus Studer heute beruflich?", "opts": ["a) Er arbeitet als Arzt in einem Krankenhaus in Zürich.", "b) Er fährt beruflich Lkw.", "c) Er arbeitet schon als Busfahrer."], "correct": 1, "why": "Arzt war früher (a), Busfahrer ist ein Wunsch für später (c). Heute ist er Fernfahrer (b)." }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Text 3 (Ch. 6 & Einladung): Sommerfest im Büro",
+      "passage": "Liebe Kolleginnen und Kollegen, am Freitag, den 18. Juni, feiern wir ab 17:30 Uhr unser Sommerfest im Garten hinter dem Büro. Bitte bringen Sie gute Laune mit – für Essen und Getränke sorgt die Firma! Wer später als 19 Uhr kommt, soll mir bitte kurz bis Mittwoch eine E-Mail schreiben.",
+      "questions": [
+        { "q": "1. Was müssen die Gäste zum Sommerfest mitbringen?", "opts": ["a) Getränke und Essen.", "b) Nichts zum Essen – die Firma organisiert Essen und Getränke.", "c) Eine E-Mail bis Freitagabend."], "correct": 1, "why": "\"für Essen und Getränke sorgt die Firma\" → b." }
+      ]
+    }
+  ],
+  "email_prompts": {
+    "party": {
+      "label": "Informal (du)",
+      "passage": "Hallo! Am Sonntag feiere ich ab 16 Uhr mein neues Apartment im Parkweg 12. Hast du Zeit? Bring gern eine Kleinigkeit mit. Bitte schreib mir bis Freitag, wann du kommst. LG, Anna",
+      "points": ["Für die Einladung danken + sagen, ob du kommst", "Sagen, wann du kommst (Uhrzeit)", "Fragen oder sagen, was du mitbringst"],
+      "formal": false
+    },
+    "formal": {
+      "label": "Formal (Sie)",
+      "passage": "Sehr geehrte Kursteilnehmerinnen und Kursteilnehmer, am nächsten Donnerstag um 18:00 Uhr machen wir ein Kurs-Abschlussfest in Raum 204. Bitte teilen Sie uns bis Dienstag mit, ob Sie kommen und was Sie mitbringen möchten. Mit freundlichen Grüßen, Ihre Lehrerin Frau Weber",
+      "points": ["Höflich danken + zusagen/absagen", "Sagen, was Sie mitbringen", "Eine Frage stellen (z. B. Dauer oder Begleitung)"],
+      "formal": true
+    },
+    "model_upgraded": "Hallo Timo,\n\nvielen Dank für deine Einladung! Ich freue mich sehr für dich und komme am Samstag gern zu deiner Geburtstagsparty. Ich komme gegen 19:30 Uhr. Was soll ich mitbringen – einen Rotwein, Bier oder einen leckeren Kuchen? Kann ich auch meine Freundin mitbringen?\n\nBis Samstag!\nLiebe Grüße\nKhoi"
+  },
+  "mock_items": [
+    { "id": "m1", "label": "Gefühle", "q": "Tina hat das Stipendium bekommen! Sie ist überglücklich und sehr ___.", "kind": "choice", "opts": ["genervt", "stolz", "traurig"], "ans": "stolz", "drillRef": "g2" },
+    { "id": "m2", "label": "weil vs. denn", "q": "Ich finde den Film super, ___ ich habe viel gelacht.", "kind": "choice", "opts": ["denn", "weil", "dass"], "ans": "denn", "drillRef": "c2" },
+    { "id": "m3", "label": "wenn-Satz", "q": "Schreiben Sie mit \"Wenn\" am Anfang: Es ist kalt. Ich ziehe einen Mantel an.", "kind": "text", "answers": ["Wenn es kalt ist, ziehe ich einen Mantel an.", "Wenn es kalt ist, dann ziehe ich einen Mantel an."], "ans": "Wenn es kalt ist, ziehe ich einen Mantel an.", "drillRef": "c5" },
+    { "id": "m4", "label": "dass vs. wenn", "q": "Ich denke, ___ die Gesamtschule eine gute Idee ist.", "kind": "choice", "opts": ["dass", "wenn", "denn"], "ans": "dass", "drillRef": "c9" },
+    { "id": "m5", "label": "Vergleich", "q": "Der Zug ist schneller ___ das Fahrrad.", "kind": "choice", "opts": ["als", "wie"], "ans": "als", "drillRef": "v1" },
+    { "id": "m6", "label": "Vergleich", "q": "Mein Bruder ist genauso alt ___ mein Cousin.", "kind": "choice", "opts": ["als", "wie"], "ans": "wie", "drillRef": "v2" },
+    { "id": "m7", "label": "Schultypen", "q": "Welcher Abschluss führt direkt an die Universität?", "kind": "choice", "opts": ["Hauptschulabschluss", "Realschulabschluss", "Abitur"], "ans": "Abitur", "drillRef": "v5" },
+    { "id": "m8", "label": "Höflichkeit", "q": "„Könntest du mir bitte kurz das Fenster aufmachen?“", "kind": "choice", "opts": ["höflich", "unhöflich"], "ans": "höflich", "drillRef": "h2" },
+    { "id": "m9", "label": "könnte-Bitte", "q": "Ordnen Sie richtig: mir / könnten / helfen / Sie / bitte", "kind": "text", "answers": ["Könnten Sie mir bitte helfen?", "Könnten Sie mir helfen, bitte?"], "ans": "Könnten Sie mir bitte helfen?", "drillRef": "h4" },
+    { "id": "m10", "label": "Bestimmt Akk. m.", "q": "Ich nehme d___ (der) schwarz___ Pullover.", "kind": "choice", "opts": ["der / schwarze", "den / schwarzen", "dem / schwarzen"], "ans": "den / schwarzen", "drillRef": "e1" },
+    { "id": "m11", "label": "mit + Dativ f.", "q": "Anna fährt mit d___ (die) neu___ Straßenbahn.", "kind": "choice", "opts": ["die / neue", "der / neuen", "dem / neuen"], "ans": "der / neuen", "drillRef": "e2" },
+    { "id": "m12", "label": "Unbestimmt Nom. n.", "q": "Das ist ein___ (das) modern___ Restaurant.", "kind": "choice", "opts": ["ein / modernes", "eine / moderne", "einen / modernen"], "ans": "ein / modernes", "drillRef": "e5" },
+    { "id": "m13", "label": "ohne + Akk. m.", "q": "Ohne mein___ (der) Reisepass kann ich nicht fliegen.", "kind": "choice", "opts": ["meine", "meinen", "meinem"], "ans": "meinen", "drillRef": "e9" },
+    { "id": "m14", "label": "Possessiv Dativ n.", "q": "Ich fahre mit mein___ (das) alt___ Auto.", "kind": "choice", "opts": ["meinem / alten", "meinem / alter", "meinen / alten"], "ans": "meinem / alten", "drillRef": "e8" },
+    { "id": "m15", "label": "Possessiv Dativ Pl.", "q": "Wir feiern heute bei mein___ (die) nett___ Nachbarn.", "kind": "choice", "opts": ["meine / netten", "meinen / netten", "meinem / netten"], "ans": "meinen / netten", "drillRef": "e11" },
+    { "id": "m16", "label": "Reading MC Trap", "q": "Anzeige: „Eintritt für Studenten frei! Beginn 20 Uhr, Einlass ab 19 Uhr.“ Was stimmt?", "kind": "choice", "opts": ["Studenten müssen nichts bezahlen.", "Das Konzert beginnt um 19 Uhr.", "Studenten dürfen erst um 20 Uhr rein."], "ans": "Studenten müssen nichts bezahlen.", "drillRef": null }
+  ]
+}
+  </script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DRILL_TYPES = new Set(["inline", "choice", "text", "dual", "bank"]);
+      const MOCK_KINDS = new Set(["choice", "text"]);
+      const CAT_LABELS = {
+        endings: "Endings",
+        connectors: "Connectors",
+        vergleiche: "Vergleiche",
+        gefuehle: "Gefühle",
+        hoeflich: "Höflichkeit",
+        reading: "Reading",
+        email: "Email"
+      };
+
+      function isPlainObject(v) {
+        return typeof v === "object" && v !== null && !Array.isArray(v);
+      }
+
+      function isNonEmptyString(v) {
+        return typeof v === "string" && v.trim().length > 0;
+      }
+
+      /**
+       * Deterministic runtime schema validator for learner profile JSON payloads.
+       * Returns { valid: boolean, errors: string[] }.
+       */
+      function validateProfile(obj) {
+        const errors = [];
+        if (!isPlainObject(obj)) {
+          return { valid: false, errors: ["Root value must be a JSON object."] };
+        }
+        if (!isNonEmptyString(obj.schema_version)) {
+          errors.push("schema_version: must be a non-empty string.");
+        }
+
+        if (!isPlainObject(obj.learner)) {
+          errors.push("learner: must be an object.");
+        } else {
+          const l = obj.learner;
+          if (!isNonEmptyString(l.name)) errors.push("learner.name: must be a non-empty string.");
+          if (!isNonEmptyString(l.exam_label)) errors.push("learner.exam_label: must be a non-empty string.");
+          if (typeof l.focus_summary !== "string") errors.push("learner.focus_summary: must be a string.");
+          if (!Array.isArray(l.priority_categories) || l.priority_categories.length === 0 || !l.priority_categories.every(isNonEmptyString)) {
+            errors.push("learner.priority_categories: must be a non-empty array of strings.");
+          }
+          if (!Array.isArray(l.weakness_map) || l.weakness_map.length === 0) {
+            errors.push("learner.weakness_map: must be a non-empty array.");
+          } else {
+            l.weakness_map.forEach((w, i) => {
+              if (!isPlainObject(w)) {
+                errors.push(`learner.weakness_map[${i}]: must be an object.`);
+                return;
+              }
+              if (typeof w.rank !== "number") errors.push(`learner.weakness_map[${i}].rank: must be a number.`);
+              if (!isNonEmptyString(w.id)) errors.push(`learner.weakness_map[${i}].id: must be a string.`);
+              if (!isNonEmptyString(w.bug)) errors.push(`learner.weakness_map[${i}].bug: must be a string.`);
+              if (typeof w.evidence !== "string") errors.push(`learner.weakness_map[${i}].evidence: must be a string.`);
+              if (!isNonEmptyString(w.fix)) errors.push(`learner.weakness_map[${i}].fix: must be a string.`);
+            });
+          }
+        }
+
+        if (!Array.isArray(obj.connector_matrix) || obj.connector_matrix.length === 0) {
+          errors.push("connector_matrix: must be a non-empty array.");
+        } else {
+          obj.connector_matrix.forEach((c, i) => {
+            if (!isPlainObject(c)) {
+              errors.push(`connector_matrix[${i}]: must be an object.`);
+              return;
+            }
+            if (!isNonEmptyString(c.pair)) errors.push(`connector_matrix[${i}].pair: must be a string.`);
+            if (!isNonEmptyString(c.failure_mode)) errors.push(`connector_matrix[${i}].failure_mode: must be a string.`);
+            for (const side of ["left", "right"]) {
+              const s = c[side];
+              if (!isPlainObject(s)) {
+                errors.push(`connector_matrix[${i}].${side}: must be an object.`);
+              } else {
+                if (!isNonEmptyString(s.word)) errors.push(`connector_matrix[${i}].${side}.word: must be a string.`);
+                if (!isNonEmptyString(s.syntax)) errors.push(`connector_matrix[${i}].${side}.syntax: must be a string.`);
+                if (!isNonEmptyString(s.example)) errors.push(`connector_matrix[${i}].${side}.example: must be a string.`);
+              }
+            }
+          });
+        }
+
+        if (!Array.isArray(obj.gefuehle_bank) || obj.gefuehle_bank.length === 0 || !obj.gefuehle_bank.every(isNonEmptyString)) {
+          errors.push("gefuehle_bank: must be a non-empty array of strings.");
+        }
+
+        if (!Array.isArray(obj.drills) || obj.drills.length === 0) {
+          errors.push("drills: must be a non-empty array.");
+        } else {
+          obj.drills.forEach((d, i) => {
+            if (!isPlainObject(d)) {
+              errors.push(`drills[${i}]: must be an object.`);
+              return;
+            }
+            if (!isNonEmptyString(d.id)) errors.push(`drills[${i}].id: must be a non-empty string.`);
+            if (!isNonEmptyString(d.cat)) errors.push(`drills[${i}].cat: must be a non-empty string.`);
+            if (!DRILL_TYPES.has(d.type)) errors.push(`drills[${i}].type: invalid type "${d.type}".`);
+            if (!isNonEmptyString(d.label)) errors.push(`drills[${i}].label: must be a non-empty string.`);
+            if (!isNonEmptyString(d.diag)) errors.push(`drills[${i}].diag: must be a non-empty string.`);
+            if (d.type === "inline") {
+              if (!Array.isArray(d.parts) || d.parts.length === 0) {
+                errors.push(`drills[${i}].parts: inline drill requires non-empty parts array.`);
+              } else {
+                const hasSlot = d.parts.some((p) => isPlainObject(p) && typeof p.pre === "string" && typeof p.ans === "string");
+                if (!hasSlot) errors.push(`drills[${i}].parts: must include at least one {pre, ans} slot.`);
+              }
+            } else if (d.type === "choice") {
+              if (!isNonEmptyString(d.prompt)) errors.push(`drills[${i}].prompt: required.`);
+              if (!Array.isArray(d.options) || d.options.length < 2) errors.push(`drills[${i}].options: needs >= 2 options.`);
+              if (!isNonEmptyString(d.correct)) errors.push(`drills[${i}].correct: required.`);
+            } else if (d.type === "text" || d.type === "bank") {
+              if (!isNonEmptyString(d.prompt)) errors.push(`drills[${i}].prompt: required.`);
+              if (!Array.isArray(d.answers) || d.answers.length === 0 || !d.answers.every(isNonEmptyString)) {
+                errors.push(`drills[${i}].answers: must be a non-empty array of strings.`);
+              }
+            } else if (d.type === "dual") {
+              if (!isNonEmptyString(d.prompt)) errors.push(`drills[${i}].prompt: required.`);
+              if (!Array.isArray(d.blanks) || d.blanks.length !== 2 || !d.blanks.every((b) => Array.isArray(b) && b.length >= 2 && isNonEmptyString(b[0]))) {
+                errors.push(`drills[${i}].blanks: dual drill requires 2 [answer, label] pairs.`);
+              }
+            }
+          });
+        }
+
+        if (!Array.isArray(obj.reading_sets) || obj.reading_sets.length === 0) {
+          errors.push("reading_sets: must be a non-empty array.");
+        } else {
+          obj.reading_sets.forEach((r, i) => {
+            if (!isPlainObject(r)) {
+              errors.push(`reading_sets[${i}]: must be an object.`);
+              return;
+            }
+            if (!isNonEmptyString(r.id)) errors.push(`reading_sets[${i}].id: required.`);
+            if (!isNonEmptyString(r.title)) errors.push(`reading_sets[${i}].title: required.`);
+            if (!isNonEmptyString(r.passage)) errors.push(`reading_sets[${i}].passage: required.`);
+            if (!Array.isArray(r.questions) || r.questions.length === 0) {
+              errors.push(`reading_sets[${i}].questions: must be a non-empty array.`);
+            } else {
+              r.questions.forEach((q, qi) => {
+                if (!isPlainObject(q) || !isNonEmptyString(q.q) || !Array.isArray(q.opts) || q.opts.length < 2 || !Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.opts.length || !isNonEmptyString(q.why)) {
+                  errors.push(`reading_sets[${i}].questions[${qi}]: invalid question shape or out-of-bounds correct index.`);
+                }
+              });
+            }
+          });
+        }
+
+        if (!isPlainObject(obj.email_prompts)) {
+          errors.push("email_prompts: must be an object.");
+        } else {
+          for (const key of ["party", "formal"]) {
+            const p = obj.email_prompts[key];
+            if (!isPlainObject(p) || !isNonEmptyString(p.label) || !isNonEmptyString(p.passage) || !Array.isArray(p.points) || p.points.length === 0 || typeof p.formal !== "boolean") {
+              errors.push(`email_prompts.${key}: must have label, passage, points[], and boolean formal.`);
+            }
+          }
+          if (!isNonEmptyString(obj.email_prompts.model_upgraded)) {
+            errors.push("email_prompts.model_upgraded: must be a non-empty string.");
+          }
+        }
+
+        if (!Array.isArray(obj.mock_items) || obj.mock_items.length === 0) {
+          errors.push("mock_items: must be a non-empty array.");
+        } else {
+          obj.mock_items.forEach((m, i) => {
+            if (!isPlainObject(m)) {
+              errors.push(`mock_items[${i}]: must be an object.`);
+              return;
+            }
+            if (!isNonEmptyString(m.id) || !isNonEmptyString(m.label) || !isNonEmptyString(m.q) || !MOCK_KINDS.has(m.kind) || !isNonEmptyString(m.ans)) {
+              errors.push(`mock_items[${i}]: must have id, label, q, valid kind (choice|text), and ans.`);
+            }
+            if (m.kind === "choice" && (!Array.isArray(m.opts) || m.opts.length < 2)) {
+              errors.push(`mock_items[${i}].opts: choice mock item requires >= 2 options.`);
+            }
+          });
+        }
+
+        return { valid: errors.length === 0, errors };
+      }
+
+      window.validateProfile = validateProfile;
+
+      // Embedded profile extraction
+      const embeddedJsonText = document.getElementById("learner-profile").textContent.trim();
+      const defaultProfile = JSON.parse(embeddedJsonText);
+
+      // DOM & Safe Rendering Helpers
+      const stage = document.getElementById("main-stage");
+      const announcer = document.getElementById("live-announcer");
+      const learnerBadge = document.getElementById("learner-badge");
+      const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
+
+      function announce(msg) {
+        announcer.textContent = "";
+        requestAnimationFrame(() => {
+          announcer.textContent = msg;
+        });
+      }
+
+      function el(tag, props = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(props)) {
+          if (v === null || v === undefined || v === false) continue;
+          if (k === "class") node.className = v;
+          else if (k === "dataset") Object.assign(node.dataset, v);
+          else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+          else if (k in node && k !== "list" && k !== "form") {
+            try { node[k] = v; } catch { node.setAttribute(k, String(v)); }
+          } else {
+            node.setAttribute(k, v === true ? "" : String(v));
+          }
+        }
+        for (const child of children.flat()) {
+          if (child === null || child === undefined || child === false) continue;
+          node.append(typeof child === "string" || typeof child === "number" ? document.createTextNode(String(child)) : child);
+        }
+        return node;
+      }
+
+      /**
+       * Renders text with ONLY <strong> and <em> inline tags safely (prevents DOM XSS).
+       */
+      function appendSafeInlinePrompt(container, rawText) {
+        const regex = /<(strong|em)>([\s\S]*?)<\/\1>/gi;
+        let lastIndex = 0;
+        let match;
+        while ((match = regex.exec(rawText)) !== null) {
+          if (match.index > lastIndex) {
+            container.append(document.createTextNode(rawText.slice(lastIndex, match.index)));
+          }
+          const inlineEl = document.createElement(match[1].toLowerCase());
+          inlineEl.textContent = match[2];
+          container.append(inlineEl);
+          lastIndex = regex.lastIndex;
+        }
+        if (lastIndex < rawText.length) {
+          container.append(document.createTextNode(rawText.slice(lastIndex)));
+        }
+      }
+
+      function catLabel(cat) {
+        return CAT_LABELS[cat] || (cat.charAt(0).toUpperCase() + cat.slice(1));
+      }
+
+      function normalizeAnswer(str, ignoreCase = false) {
+        let s = String(str ?? "").trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
+        return ignoreCase ? s.toLowerCase() : s;
+      }
+
+      function createUmlautBar(getTargetInput) {
+        const chars = ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"];
+        return el("div", { class: "umlaut-bar" },
+          el("span", { class: "umlaut-label" }, "Quick insert:"),
+          chars.map((ch) => el("button", {
+            type: "button",
+            class: "umlaut-btn",
+            "aria-label": `Insert character ${ch}`,
+            onClick: () => {
+              const input = getTargetInput();
+              if (!input) return;
+              const start = input.selectionStart ?? input.value.length;
+              const end = input.selectionEnd ?? input.value.length;
+              input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+              input.focus();
+              input.setSelectionRange(start + ch.length, start + ch.length);
+              input.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+          }, ch))
+        );
+      }
+
+      // Application State
+      const state = {
+        profile: structuredClone(defaultProfile),
+        mode: "learn",
+
+        // Learn state
+        learnLesson: 0,
+        box5Step: 0,
+        box5Prediction: null,
+        box5SelectedCell: "nom-n",
+        box5MiniChoice: null,
+        connectorPairIdx: 0,
+        flippedCards: { left: false, right: false },
+        decoder: { caseKey: "akk", artKey: "def", nounKey: "rock" },
+
+        // Drill state
+        drillFilter: "all",
+        drillCursor: 0,
+        drillShowHint: false,
+        drillChecked: false,
+        drillResult: null,
+        drillInputs: {},
+        drillChoice: null,
+        missedDrillIds: new Set(),
+        masteredDrillIds: new Set(),
+        activeInputRef: null,
+
+        // Read state
+        readPassageIdx: 0,
+        readQuestionIdx: 0,
+        readChoice: null,
+        readChecked: false,
+        trapRadarOn: false,
+
+        // Email state
+        emailKind: "party",
+        emailDrafts: { party: "", formal: "" },
+        emailShowModel: false,
+
+        // Mock state
+        mockIdx: 0,
+        mockAnswers: {},
+        mockSecondsLeft: 15 * 60,
+        mockPaused: false,
+        mockFinished: false,
+        mockTimerId: null,
+        mockQueuedCount: 0,
+
+        // Review state
+        reviewTab: "weakness",
+        checklistDone: new Set()
+      };
+
+      // Grammar Data for Learn & Review
+      const FIVE_BOX_CELLS = [
+        { id: "nom-m", caseLabel: "Nom", genLabel: "Maskulin", phrase: "der rote Rock", ending: "-e", inside: true, note: "Nominativ Maskulin is inside the 5-Box → definite article + -e." },
+        { id: "nom-n", caseLabel: "Nom", genLabel: "Neutrum", phrase: "das leckere Essen", ending: "-e", inside: true, note: "Nominativ Neutrum is inside the 5-Box → das leckere Essen (Drill e3)." },
+        { id: "nom-f", caseLabel: "Nom", genLabel: "Feminin", phrase: "die weiße Bluse", ending: "-e", inside: true, note: "Nominativ Feminin is inside the 5-Box → die weiße Bluse." },
+        { id: "nom-p", caseLabel: "Nom", genLabel: "Plural", phrase: "die netten Freunde", ending: "-en", inside: false, note: "Plural with article is ALWAYS outside the 5-Box → -en." },
+
+        { id: "akk-m", caseLabel: "Akk", genLabel: "Maskulin", phrase: "den schwarzen Rock", ending: "-en", inside: false, note: "kaufen/ohne → Akkusativ Maskulin moves OUTSIDE the 5-Box → den schwarzen Rock (Drill e1)." },
+        { id: "akk-n", caseLabel: "Akk", genLabel: "Neutrum", phrase: "das neue Handy", ending: "-e", inside: true, note: "Akkusativ Neutrum stays identical to Nominativ → inside 5-Box → -e." },
+        { id: "akk-f", caseLabel: "Akk", genLabel: "Feminin", phrase: "die neue Bluse", ending: "-e", inside: true, note: "Akkusativ Feminin stays identical to Nominativ → inside 5-Box → -e." },
+        { id: "akk-p", caseLabel: "Akk", genLabel: "Plural", phrase: "die frischen Zutaten", ending: "-en", inside: false, note: "Akkusativ Plural with article is outside the 5-Box → -en." },
+
+        { id: "dat-m", caseLabel: "Dat", genLabel: "Maskulin", phrase: "dem schwarzen Rock", ending: "-en", inside: false, note: "ALL Dativ cells are outside the 5-Box → always -en." },
+        { id: "dat-n", caseLabel: "Dat", genLabel: "Neutrum", phrase: "dem neuen Fahrrad", ending: "-en", inside: false, note: "mit/zu/aus → Dativ Neutrum → dem + -en." },
+        { id: "dat-f", caseLabel: "Dat", genLabel: "Feminin", phrase: "mit der weißen Bluse", ending: "-en", inside: false, note: "mit triggers Dativ Feminin (die → der) + -en (Drill e2)." },
+        { id: "dat-p", caseLabel: "Dat", genLabel: "Plural", phrase: "aus den frischen Zutaten", ending: "-en", inside: false, note: "Dativ Plural adds -en to article, adjective, and noun (-n) (Drill e4)." }
+      ];
+
+      const DECODER_NOUNS = {
+        rock: { label: "der Rock (Maskulin)", gen: "m", noun: "Rock", datNoun: "Rock", adj: "schwarz" },
+        buero: { label: "das Büro (Neutrum)", gen: "n", noun: "Büro", datNoun: "Büro", adj: "groß" },
+        bluse: { label: "die Bluse (Feminin)", gen: "f", noun: "Bluse", datNoun: "Bluse", adj: "weiß" },
+        freunde: { label: "die Freunde (Plural)", gen: "p", noun: "Freunde", datNoun: "Freunden", adj: "nett" }
+      };
+
+      const DECODER_TABLE = {
+        def: {
+          nom: { m: ["der", "e", "5-Box core → -e"], n: ["das", "e", "5-Box core → -e"], f: ["die", "e", "5-Box core → -e"], p: ["die", "en", "Plural with article → always -en"] },
+          akk: { m: ["den", "en", "Outside 5-Box (der → den) → -en"], n: ["das", "e", "5-Box core → -e"], f: ["die", "e", "5-Box core → -e"], p: ["die", "en", "Plural with article → always -en"] },
+          dat: { m: ["dem", "en", "Dativ → always -en"], n: ["dem", "en", "Dativ → always -en"], f: ["der", "en", "Dativ Feminin (die → der) + -en"], p: ["den", "en", "Dativ Plural → den + -en + -n"] }
+        },
+        indef: {
+          nom: { m: ["ein", "er", "Signal Transfer: ein has zero ending → steals -er from der"], n: ["ein", "es", "Signal Transfer: ein has zero ending → steals -es from das"], f: ["eine", "e", "eine carries -e → adjective takes -e"], p: ["meine", "en", "Plural with possessive article → -en"] },
+          akk: { m: ["einen", "en", "Akkusativ Maskulin carries -en → adjective -en"], n: ["ein", "es", "Signal Transfer: ein has zero ending → steals -es from das"], f: ["eine", "e", "eine carries -e → adjective takes -e"], p: ["meine", "en", "Plural with possessive article → -en"] },
+          dat: { m: ["einem", "en", "Dativ carries -em → adjective always -en"], n: ["einem", "en", "Dativ carries -em → adjective always -en"], f: ["einer", "en", "Dativ Feminin carries -er → adjective always -en"], p: ["meinen", "en", "Dativ Plural carries -en → adjective always -en"] }
+        },
+        zero: {
+          nom: { m: ["", "er", "Zero article: adjective steals -er from der"], n: ["", "es", "Zero article: adjective steals -es from das"], f: ["", "e", "Zero article: adjective steals -e from die"], p: ["", "e", "Zero article Plural: steals -e from die"] },
+          akk: { m: ["", "en", "Zero article: adjective steals -en from den"], n: ["", "es", "Zero article: adjective steals -es from das"], f: ["", "e", "Zero article: adjective steals -e from die"], p: ["", "e", "Zero article Plural: steals -e from die (Drill e12)"] },
+          dat: { m: ["", "em", "Zero article Dativ: steals -em from dem"], n: ["", "em", "Zero article Dativ: steals -em from dem"], f: ["", "er", "Zero article Dativ: steals -er from der"], p: ["", "en", "Zero article Dativ Plural: steals -en"] }
+        }
+      };
+
+      const CHECKLIST_ITEMS = [
+        { id: "chk1", title: "Gender + Case BEFORE Ending", desc: "Did I lock der/das/die + trigger (mit/aus/zu = Dativ; ohne/für/kaufen = Akkusativ) before choosing -e/-en/-er/-es?" },
+        { id: "chk2", title: "Verb Position (weil vs. denn / Wenn …, Verb)", desc: "Verb at END after weil/dass/wenn? Verb in Pos 2 after denn? Verb immediately after comma in Wenn-first sentences?" },
+        { id: "chk3", title: "als vs. wie & Comparatives", desc: "Unequal = Komparativ (-er) + als; Equal = genauso … wie + base form (no -er, no 'schwester')?" },
+        { id: "chk4", title: "Reading Negations & Time Shifts", desc: "Circled nicht / kein / nie / nur / ohne and verified früher vs. heute / später?" },
+        { id: "chk5", title: "Task 7 Email Sweep", desc: "All 3 bullets covered? Register consistent (du vs. Sie)? 1 modal + infinitive (-en) at end? No 'habst', no 'Beste,'?" }
+      ];
+
+      // Mode Switching & Timer Lifecycle
+      function updateHeaderMeta() {
+        const l = state.profile.learner;
+        learnerBadge.textContent = `${l.name} · ${l.exam_label}`;
+        document.title = `${l.name} · ${l.exam_label} | Guided Studio`;
+      }
+
+      function stopMockTimer() {
+        if (state.mockTimerId !== null) {
+          clearInterval(state.mockTimerId);
+          state.mockTimerId = null;
+        }
+      }
+
+      function ensureMockTimer() {
+        if (state.mode !== "mock" || state.mockFinished || state.mockPaused || state.mockTimerId !== null) return;
+        state.mockTimerId = setInterval(() => {
+          if (state.mode !== "mock" || state.mockFinished || state.mockPaused) {
+            stopMockTimer();
+            return;
+          }
+          state.mockSecondsLeft = Math.max(0, state.mockSecondsLeft - 1);
+          const timerEl = document.getElementById("mock-timer-readout");
+          if (timerEl) {
+            timerEl.textContent = formatClock(state.mockSecondsLeft);
+            timerEl.classList.toggle("is-low", state.mockSecondsLeft <= 120);
+          }
+          if (state.mockSecondsLeft === 0) {
+            finishMock(true);
+          }
+        }, 1000);
+      }
+
+      function formatClock(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        modeButtons.forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          if (active) btn.setAttribute("aria-current", "page");
+          else btn.removeAttribute("aria-current");
+        });
+        if (mode !== "mock") stopMockTimer();
+        render();
+      }
+
+      // =========================================================================
+      // MODE 1: LEARN (1 discovery lesson at a time)
+      // =========================================================================
+      function renderLearn() {
+        const lessons = [
+          { id: 0, label: "1. 5-Box Matrix" },
+          { id: 1, label: "2. Connector Flip Cards" },
+          { id: 2, label: "3. Live Case Decoder" },
+          { id: 3, label: "4. 3B1B Video" }
+        ];
+
+        const strip = el("div", { class: "control-strip" },
+          el("div", { class: "pill-row", role: "group", "aria-label": "Discovery lessons" },
+            lessons.map((l) => el("button", {
+              type: "button",
+              class: "pill-btn",
+              "aria-pressed": state.learnLesson === l.id ? "true" : "false",
+              onClick: () => { state.learnLesson = l.id; render(); }
+            }, l.label))
+          ),
+          el("span", { class: "counter-badge" }, `${state.learnLesson + 1} / ${lessons.length}`)
+        );
+
+        let sheet;
+        if (state.learnLesson === 0) sheet = build5BoxLesson();
+        else if (state.learnLesson === 1) sheet = buildConnectorFlipLesson();
+        else if (state.learnLesson === 2) sheet = buildCaseDecoderLesson();
+        else sheet = buildVideoLesson();
+
+        stage.replaceChildren(strip, sheet);
+      }
+
+      function build5BoxLesson() {
+        const step = state.box5Step;
+        const progress = el("div", { class: "progress-track", "aria-label": `Step ${step + 1} of 4` },
+          [0, 1, 2, 3].map((i) => el("span", {
+            class: `progress-seg ${i < step ? "is-done" : i === step ? "is-active" : ""}`
+          }))
+        );
+
+        const body = el("div", { class: "stack-md" });
+
+        if (step === 0) {
+          body.append(
+            el("p", {}, "Look at two sentences from your diagnostic: ", el("strong", { lang: "de" }, "Das leckere Essen"), " vs. ", el("strong", { lang: "de" }, "Ich kaufe den schwarzen Rock"), "."),
+            el("p", { class: "muted" }, "Before guessing -e or -en on the adjective, what must you lock first?"),
+            el("div", { class: "choice-stack" },
+              [
+                { id: "guess", key: "A", text: "Whether the adjective sounds natural with -e" },
+                { id: "lock", key: "B", text: "Noun Gender (der/das/die) + Case Trigger (Nom/Akk/Dat)" }
+              ].map((opt) => {
+                const selected = state.box5Prediction === opt.id;
+                const cls = `choice-card ${selected ? (opt.id === "lock" ? "is-correct" : "is-wrong") : ""}`;
+                return el("button", {
+                  type: "button",
+                  class: cls,
+                  "aria-pressed": selected ? "true" : "false",
+                  onClick: () => { state.box5Prediction = opt.id; render(); }
+                }, el("span", { class: "choice-key" }, opt.key), opt.text);
+              })
+            )
+          );
+          if (state.box5Prediction) {
+            const ok = state.box5Prediction === "lock";
+            body.append(el("div", { class: `callout ${ok ? "callout--green" : "callout--ochre"}` },
+              el("div", { class: "callout-title" }, ok ? "✓ Exactly right" : "✕ Trap spotted"),
+              el("p", {}, ok
+                ? "Locking Gender (der Rock) + Case Trigger (kaufen → Akkusativ) automatically tells you the article is 'den' — which puts it outside the 5-Box."
+                : "Sound-guessing causes 'der schwarze Rock' after 'kaufen'. Always lock Gender + Case Trigger first.")
+            ));
+          }
+        } else if (step === 1) {
+          const activeCell = FIVE_BOX_CELLS.find((c) => c.id === state.box5SelectedCell) || FIVE_BOX_CELLS[1];
+          body.append(
+            el("p", {}, "With definite articles (der/das/die), ", el("strong", {}, "only 5 cells"), " take ", el("strong", { lang: "de" }, "-e"), " (blue). Every other cell takes ", el("strong", { lang: "de" }, "-en"), ". Tap any cell to inspect:"),
+            el("div", { class: "box5-grid" },
+              FIVE_BOX_CELLS.map((cell) => el("button", {
+                type: "button",
+                class: `box5-cell ${cell.inside ? "is-inside" : ""} ${cell.id === activeCell.id ? "is-selected" : ""}`,
+                "aria-pressed": cell.id === activeCell.id ? "true" : "false",
+                onClick: () => { state.box5SelectedCell = cell.id; render(); }
+              },
+                el("span", { class: "box5-meta" }, `${cell.caseLabel} · ${cell.genLabel}`),
+                el("span", { class: "box5-phrase", lang: "de" }, cell.phrase),
+                el("span", { class: "box5-ending" }, `${cell.inside ? "Inside 5-Box" : "Outside"} → ${cell.ending}`)
+              ))
+            ),
+            el("div", { class: `callout ${activeCell.inside ? "callout--blue" : "callout--ochre"}` },
+              el("div", { class: "callout-title" }, `${activeCell.caseLabel} · ${activeCell.genLabel}`),
+              el("p", {}, activeCell.note)
+            )
+          );
+        } else if (step === 2) {
+          body.append(
+            el("p", {}, "What happens with ", el("strong", { lang: "de" }, "ein / mein / kein"), " or ", el("strong", {}, "no article"), "? When the article has zero ending, the gender signal jumps onto the adjective:"),
+            el("div", { class: "decoder-steps" },
+              el("div", { class: "decoder-step" },
+                el("span", { class: "eyebrow eyebrow--ochre" }, "Nom. Maskulin (der)"),
+                el("strong", { lang: "de" }, "ein[-] bekannt[er] Klassiker"),
+                el("span", { class: "muted" }, "ein has ∅ → steals -er from der")
+              ),
+              el("div", { class: "decoder-step" },
+                el("span", { class: "eyebrow eyebrow--ochre" }, "Nom/Akk. Neutrum (das)"),
+                el("strong", { lang: "de" }, "ein[-] groß[es] Büro"),
+                el("span", { class: "muted" }, "ein has ∅ → steals -es from das")
+              ),
+              el("div", { class: "decoder-step" },
+                el("span", { class: "eyebrow eyebrow--ochre" }, "Plural ohne Artikel (die)"),
+                el("strong", { lang: "de" }, "günstig[e] Preise"),
+                el("span", { class: "muted" }, "No article → steals -e from die")
+              )
+            ),
+            el("div", { class: "callout callout--blue" },
+              el("div", { class: "callout-title" }, "Dativ Golden Rule"),
+              el("p", {}, "In Dativ (mit, aus, zu, bei), the article already carries -em / -er / -en, so the adjective ALWAYS takes -en: ", el("strong", { lang: "de" }, "mit meinem neuen Fahrrad"), ".")
+            )
+          );
+        } else {
+          const opts = [
+            { id: "a", key: "A", text: "mit dem weißer Bluse" },
+            { id: "b", key: "B", text: "mit der weißen Bluse" },
+            { id: "c", key: "C", text: "mit die weiße Bluse" }
+          ];
+          body.append(
+            el("p", {}, "Quick discovery check: ", el("strong", { lang: "de" }, "die Bluse"), " + trigger ", el("strong", { lang: "de" }, "mit"), ". Which phrase is right?"),
+            el("div", { class: "choice-stack" },
+              opts.map((o) => {
+                const chosen = state.box5MiniChoice === o.id;
+                const cls = `choice-card ${chosen ? (o.id === "b" ? "is-correct" : "is-wrong") : ""}`;
+                return el("button", {
+                  type: "button",
+                  class: cls,
+                  "aria-pressed": chosen ? "true" : "false",
+                  onClick: () => { state.box5MiniChoice = o.id; render(); }
+                }, el("span", { class: "choice-key" }, o.key), el("span", { lang: "de" }, o.text));
+              })
+            )
+          );
+          if (state.box5MiniChoice) {
+            const ok = state.box5MiniChoice === "b";
+            body.append(el("div", { class: `callout ${ok ? "callout--green" : "callout--red"}` },
+              el("div", { class: "callout-title" }, ok ? "✓ Locked: Dativ Feminin" : "✕ Check the trigger"),
+              el("p", {}, "\"mit\" forces Dativ. die Bluse → der, and all Dativ adjectives end in -en → mit der weißen Bluse.")
+            ));
+          }
+        }
+
+        const stepTitles = [
+          "Step 1: What Changes First?",
+          "Step 2: The 5-Box Core Sanctuary",
+          "Step 3: Signal Transfer (ein / mein / Ø)",
+          "Step 4: Lock It In"
+        ];
+
+        return el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("div", { class: "eyebrow-row" },
+              el("span", { class: "eyebrow" }, "Guided Discovery · 5-Box Matrix"),
+              el("span", { class: "counter-badge" }, `Step ${step + 1} of 4`)
+            ),
+            progress,
+            el("h1", {}, stepTitles[step])
+          ),
+          body,
+          el("div", { class: "sheet-actions" },
+            el("button", {
+              type: "button",
+              class: "btn-secondary",
+              disabled: step === 0,
+              onClick: () => { state.box5Step = Math.max(0, step - 1); render(); }
+            }, "← Back"),
+            step < 3
+              ? el("button", {
+                  type: "button",
+                  class: "btn-primary",
+                  onClick: () => { state.box5Step = Math.min(3, step + 1); render(); }
+                }, "Continue →")
+              : el("button", {
+                  type: "button",
+                  class: "btn-primary",
+                  onClick: () => { state.learnLesson = 1; render(); }
+                }, "Next Lesson: Flip Cards →")
+          )
+        );
+      }
+
+      function buildConnectorFlipLesson() {
+        const matrix = state.profile.connector_matrix;
+        const idx = Math.min(state.connectorPairIdx, matrix.length - 1);
+        const item = matrix[idx];
+
+        const pairTabs = el("div", { class: "pill-row", role: "group", "aria-label": "Connector pairs" },
+          matrix.map((m, i) => el("button", {
+            type: "button",
+            class: "pill-btn",
+            "aria-pressed": i === idx ? "true" : "false",
+            onClick: () => {
+              state.connectorPairIdx = i;
+              state.flippedCards = { left: false, right: false };
+              render();
+            }
+          }, m.pair))
+        );
+
+        function buildFlipCard(sideKey, sideData, isRight) {
+          const flipped = Boolean(state.flippedCards[sideKey]);
+          return el("button", {
+            type: "button",
+            class: "flip-card",
+            "aria-pressed": flipped ? "true" : "false",
+            "aria-label": `${sideData.word}: ${flipped ? sideData.syntax + ". " + sideData.example : "Tap to reveal syntax rule and example"}`,
+            onClick: () => {
+              state.flippedCards[sideKey] = !state.flippedCards[sideKey];
+              render();
+            }
+          },
+            el("div", { class: "flip-card-inner" },
+              el("div", { class: "flip-face flip-face--front", "aria-hidden": flipped ? "true" : null },
+                el("div", { class: "eyebrow-row" },
+                  el("span", { class: `eyebrow ${isRight ? "eyebrow--ochre" : ""}` }, isRight ? "Right Card" : "Left Card"),
+                  el("span", { class: "counter-badge" }, sideData.source_page || "A2.1")
+                ),
+                el("div", { class: "flip-word", lang: "de" }, sideData.word),
+                el("span", { class: "flip-cue" }, "Tap to reveal word order & example ↻")
+              ),
+              el("div", { class: `flip-face flip-face--back ${isRight ? "is-right" : ""}`, "aria-hidden": flipped ? null : "true" },
+                el("div", { class: "stack-sm" },
+                  el("span", { class: `eyebrow ${isRight ? "eyebrow--ochre" : ""}` }, `${sideData.word} · Syntax`),
+                  el("strong", {}, sideData.syntax),
+                  el("p", { lang: "de" }, sideData.example)
+                ),
+                el("span", { class: "flip-cue" }, "Tap to flip back ↺")
+              )
+            )
+          );
+        }
+
+        const bothFlipped = state.flippedCards.left && state.flippedCards.right;
+
+        return el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("div", { class: "eyebrow-row" },
+              el("span", { class: "eyebrow" }, "Guided Discovery · Side-by-Side Flip Cards"),
+              el("button", {
+                type: "button",
+                class: "btn-secondary btn-compact",
+                onClick: () => {
+                  const next = !bothFlipped;
+                  state.flippedCards = { left: next, right: next };
+                  render();
+                }
+              }, bothFlipped ? "Reset Both Cards" : "Flip Both Cards")
+            ),
+            el("h1", {}, item.pair)
+          ),
+          pairTabs,
+          el("div", { class: "flip-pair" },
+            buildFlipCard("left", item.left, false),
+            buildFlipCard("right", item.right, true)
+          ),
+          el("div", { class: "callout callout--ochre" },
+            el("div", { class: "callout-title" }, "Common Failure Mode"),
+            el("p", {}, item.failure_mode)
+          ),
+          el("div", { class: "sheet-actions" },
+            el("button", {
+              type: "button",
+              class: "btn-secondary",
+              onClick: () => { state.learnLesson = 0; render(); }
+            }, "← 5-Box Matrix"),
+            el("button", {
+              type: "button",
+              class: "btn-primary",
+              onClick: () => { state.learnLesson = 2; render(); }
+            }, "Next: Live Case Decoder →")
+          )
+        );
+      }
+
+      function buildCaseDecoderLesson() {
+        const d = state.decoder;
+        const nounInfo = DECODER_NOUNS[d.nounKey];
+        const [artWord, adjEnd, ruleNote] = DECODER_TABLE[d.artKey][d.caseKey][nounInfo.gen];
+        const nounForm = d.caseKey === "dat" ? nounInfo.datNoun : nounInfo.noun;
+        const caseNames = { nom: "Nominativ (Subject / sein)", akk: "Akkusativ (kaufen / ohne)", dat: "Dativ (mit / aus / zu)" };
+        const genNames = { m: "Maskulin (der)", n: "Neutrum (das)", f: "Feminin (die)", p: "Plural (die)" };
+        const presets = [
+          { label: "Trap: der schwarze Rock (Akk)", caseKey: "akk", artKey: "def", nounKey: "rock" },
+          { label: "Trap: mit dem Bluse (Dat)", caseKey: "dat", artKey: "def", nounKey: "bluse" },
+          { label: "Trap: eine Büro (Nom)", caseKey: "nom", artKey: "indef", nounKey: "buero" }
+        ];
+
+        const phraseEl = el("div", { class: "decoder-phrase", lang: "de" });
+        if (artWord) {
+          phraseEl.append(el("span", { class: "hl-art" }, artWord), " ");
+        }
+        phraseEl.append(
+          el("span", { class: "hl-adj" }, `${nounInfo.adj}${adjEnd}`),
+          ` ${nounForm}`
+        );
+
+        return el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("span", { class: "eyebrow" }, "Guided Discovery · Live Case Decoder"),
+            el("h1", {}, "Lock Gender + Case Before Guessing Endings")
+          ),
+          el("div", { class: "pill-row" },
+            presets.map((p) => el("button", {
+              type: "button",
+              class: "pill-btn",
+              onClick: () => {
+                state.decoder = { caseKey: p.caseKey, artKey: p.artKey, nounKey: p.nounKey };
+                render();
+              }
+            }, p.label))
+          ),
+          el("div", { class: "decoder-controls" },
+            el("div", { class: "field-group" },
+              el("label", { for: "dec-case", class: "field-label" }, "1. Case Trigger"),
+              el("select", {
+                id: "dec-case",
+                class: "select-input",
+                value: d.caseKey,
+                onChange: (e) => { state.decoder.caseKey = e.target.value; render(); }
+              },
+                el("option", { value: "nom", selected: d.caseKey === "nom" }, "Nominativ (ist / Subject)"),
+                el("option", { value: "akk", selected: d.caseKey === "akk" }, "Akkusativ (kaufen / ohne / für)"),
+                el("option", { value: "dat", selected: d.caseKey === "dat" }, "Dativ (mit / aus / zu)")
+              )
+            ),
+            el("div", { class: "field-group" },
+              el("label", { for: "dec-art", class: "field-label" }, "2. Article Tier"),
+              el("select", {
+                id: "dec-art",
+                class: "select-input",
+                value: d.artKey,
+                onChange: (e) => { state.decoder.artKey = e.target.value; render(); }
+              },
+                el("option", { value: "def", selected: d.artKey === "def" }, "Bestimmt (der / das / die)"),
+                el("option", { value: "indef", selected: d.artKey === "indef" }, "Unbestimmt (ein / mein)"),
+                el("option", { value: "zero", selected: d.artKey === "zero" }, "Ohne Artikel (∅)")
+              )
+            ),
+            el("div", { class: "field-group" },
+              el("label", { for: "dec-noun", class: "field-label" }, "3. Noun Gender"),
+              el("select", {
+                id: "dec-noun",
+                class: "select-input",
+                value: d.nounKey,
+                onChange: (e) => { state.decoder.nounKey = e.target.value; render(); }
+              },
+                Object.entries(DECODER_NOUNS).map(([k, v]) => el("option", { value: k, selected: d.nounKey === k }, v.label))
+              )
+            )
+          ),
+          el("div", { class: "decoder-steps" },
+            el("div", { class: "decoder-step" },
+              el("span", { class: "eyebrow" }, "Lock 1 · Gender"),
+              el("strong", {}, genNames[nounInfo.gen])
+            ),
+            el("div", { class: "decoder-step" },
+              el("span", { class: "eyebrow" }, "Lock 2 · Case"),
+              el("strong", {}, caseNames[d.caseKey])
+            ),
+            el("div", { class: "decoder-step" },
+              el("span", { class: "eyebrow eyebrow--ochre" }, "Lock 3 · Ending"),
+              el("strong", {}, `${artWord || "∅"} + -${adjEnd}`)
+            )
+          ),
+          el("div", { class: "decoder-output" },
+            phraseEl,
+            el("p", {}, ruleNote)
+          ),
+          el("div", { class: "sheet-actions" },
+            el("button", {
+              type: "button",
+              class: "btn-secondary",
+              onClick: () => { state.learnLesson = 1; render(); }
+            }, "← Flip Cards"),
+            el("button", {
+              type: "button",
+              class: "btn-primary",
+              onClick: () => { state.learnLesson = 3; render(); }
+            }, "Next: 3B1B Video →")
+          )
+        );
+      }
+
+      function buildVideoLesson() {
+        const videoFallback = el("div", { class: "callout callout--ochre", hidden: true },
+          el("div", { class: "callout-title" }, "Video asset not resolved at relative path"),
+          el("p", {}, "Open this file from the workspace containing adjective_endings_3b1b.mp4 and video_poster.jpg to play the embedded animation.")
+        );
+
+        const videoEl = el("video", {
+          class: "video-player",
+          controls: true,
+          preload: "metadata",
+          playsinline: true,
+          width: 960,
+          height: 540,
+          poster: "video_poster.jpg"
+        },
+          el("source", { src: "adjective_endings_3b1b.mp4", type: "video/mp4" })
+        );
+
+        videoEl.addEventListener("error", () => {
+          videoFallback.hidden = false;
+        }, true);
+
+        return el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("span", { class: "eyebrow" }, "Guided Discovery · Visual Intuition"),
+            el("h1", {}, "Adjective Endings Visual Walkthrough"),
+            el("p", { class: "muted" }, "Watch how the 5-Box Sanctuary and Signal Transfer fit together before moving into Drills.")
+          ),
+          el("div", { class: "video-frame" }, videoEl),
+          videoFallback,
+          el("details", { class: "disclosure" },
+            el("summary", {}, "Video Transcript & Key Mental Model"),
+            el("p", {}, "1. Lock Gender (der/das/die) and Case Trigger (Nom/Akk/Dat) first. 2. Definite articles inside the 5 core boxes (Nom m/n/f, Akk n/f) take -e; everything else takes -en. 3. Indefinite/zero articles transfer the missing -er/-es/-e gender signal onto the adjective.")
+          ),
+          el("div", { class: "sheet-actions" },
+            el("button", {
+              type: "button",
+              class: "btn-secondary",
+              onClick: () => { state.learnLesson = 2; render(); }
+            }, "← Live Case Decoder"),
+            el("button", {
+              type: "button",
+              class: "btn-primary",
+              onClick: () => setMode("drill")
+            }, "Start Practicing in Drill →")
+          )
+        );
+      }
+
+      // =========================================================================
+      // MODE 2: DRILL (1 problem at a time, priority_categories + Replay, 5 types)
+      // =========================================================================
+      function getFilteredDrills() {
+        const all = state.profile.drills;
+        if (state.drillFilter === "replay") {
+          return all.filter((d) => state.missedDrillIds.has(d.id));
+        }
+        if (state.drillFilter === "all") return all;
+        return all.filter((d) => d.cat === state.drillFilter);
+      }
+
+      function buildDrillHint(drill) {
+        if (drill.cat === "endings" && drill.grammar) {
+          const { art, case: c, gen } = drill.grammar;
+          const genMap = { m: "Maskulin (der)", n: "Neutrum (das)", f: "Feminin (die)", p: "Plural (die)" };
+          const caseMap = { nom: "Nominativ", akk: "Akkusativ", dat: "Dativ" };
+          const artHint = art === "def" ? "Check if this cell sits inside the 5-Box (-e) or outside (-en)."
+            : art === "zero" ? "No article here — transfer the definite article's ending straight to the adjective."
+            : "Does the article already carry a gender ending, or does it need Signal Transfer?";
+          return `Lock Gender (${genMap[gen] || gen}) + Case (${caseMap[c] || c}). ${artHint}`;
+        }
+        if (drill.syntax_rule === "verb_end") return "Subordinate clause (Nebensatz): check if the conjugated verb belongs at the very END of the clause.";
+        if (drill.syntax_rule === "verb_2") return "Main-clause coordinator (Position 0): keep the conjugated verb in Position 2 right after the subject.";
+        if (drill.syntax_rule === "verb_comma_verb") return "Verb-Comma-Verb rule: Clause 1 ends with its verb, followed immediately by comma + Clause 2's conjugated verb.";
+        if (drill.syntax_rule === "infinitive_last") return "Polite Konjunktiv II (könntest/könnten): place particles (mal/kurz/bitte) before the final infinitive.";
+        if (drill.cat === "vergleiche") return "Ask: Are the two things equal (genauso … wie + base form) or different (-er + als)?";
+        if (drill.cat === "gefuehle") return "Match the situation emotion in the Wortkasten — look out for prepositions like 'stolz auf' or exam stress.";
+        return "Look at register (du vs. Sie), verb placement, and polite softening words.";
+      }
+
+      function resetDrillQuestionState() {
+        state.drillShowHint = false;
+        state.drillChecked = false;
+        state.drillResult = null;
+        state.drillInputs = {};
+        state.drillChoice = null;
+      }
+
+      function checkCurrentDrill(drill) {
+        let passed = false;
+        let expectedDisplay = "";
+
+        if (drill.type === "inline") {
+          const slots = drill.parts.filter((p) => isPlainObject(p));
+          passed = slots.every((s, idx) => {
+            const val = (state.drillInputs[idx] ?? "").trim().toLowerCase();
+            if (s.ans === "-") return val === "" || val === "-" || val === "0";
+            return val === s.ans.toLowerCase();
+          });
+          expectedDisplay = drill.parts.map((p) => (typeof p === "string" ? p : `${p.pre}[${p.ans}]`)).join("");
+        } else if (drill.type === "choice") {
+          if (!state.drillChoice) return;
+          passed = state.drillChoice === drill.correct;
+          expectedDisplay = drill.correct;
+        } else if (drill.type === "text" || drill.type === "bank") {
+          const raw = state.drillInputs[0] ?? "";
+          if (!raw.trim()) return;
+          const normUser = normalizeAnswer(raw, drill.type === "bank");
+          passed = drill.answers.some((ans) => normalizeAnswer(ans, drill.type === "bank") === normUser);
+          expectedDisplay = drill.answers[0];
+        } else if (drill.type === "dual") {
+          const v0 = normalizeAnswer(state.drillInputs[0] ?? "", true);
+          const v1 = normalizeAnswer(state.drillInputs[1] ?? "", true);
+          if (!v0 || !v1) return;
+          passed = v0 === normalizeAnswer(drill.blanks[0][0], true) && v1 === normalizeAnswer(drill.blanks[1][0], true);
+          expectedDisplay = `${drill.blanks[0][0]} … ${drill.blanks[1][0]}`;
+        }
+
+        state.drillChecked = true;
+        state.drillResult = { passed, expectedDisplay };
+        if (passed) {
+          state.masteredDrillIds.add(drill.id);
+          state.missedDrillIds.delete(drill.id);
+          announce("Correct. " + drill.diag);
+        } else {
+          state.missedDrillIds.add(drill.id);
+          announce("Incorrect. Review the explanation.");
+        }
+        render();
+      }
+
+      function renderDrill() {
+        const cats = state.profile.learner.priority_categories;
+        const list = getFilteredDrills();
+        if (state.drillCursor >= list.length) state.drillCursor = 0;
+        const drill = list[state.drillCursor] || null;
+
+        const filterStrip = el("div", { class: "control-strip" },
+          el("div", { class: "pill-row", role: "group", "aria-label": "Drill categories" },
+            el("button", {
+              type: "button",
+              class: "pill-btn",
+              "aria-pressed": state.drillFilter === "all" ? "true" : "false",
+              onClick: () => { state.drillFilter = "all"; state.drillCursor = 0; resetDrillQuestionState(); render(); }
+            }, `All (${state.profile.drills.length})`),
+            cats.map((c) => el("button", {
+              type: "button",
+              class: "pill-btn",
+              "aria-pressed": state.drillFilter === c ? "true" : "false",
+              onClick: () => { state.drillFilter = c; state.drillCursor = 0; resetDrillQuestionState(); render(); }
+            }, catLabel(c))),
+            el("button", {
+              type: "button",
+              class: "pill-btn pill-btn--replay",
+              "aria-pressed": state.drillFilter === "replay" ? "true" : "false",
+              onClick: () => { state.drillFilter = "replay"; state.drillCursor = 0; resetDrillQuestionState(); render(); }
+            }, `Replay (${state.missedDrillIds.size})`)
+          )
+        );
+
+        if (!drill) {
+          const emptySheet = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("span", { class: "eyebrow" }, "Replay Queue"),
+              el("h1", {}, "Zero missed items queued right now"),
+              el("p", { class: "muted" }, "Any missed Drill or Mock item is queued here automatically for targeted replay.")
+            ),
+            el("div", { class: "sheet-actions" },
+              el("button", {
+                type: "button",
+                class: "btn-primary",
+                onClick: () => { state.drillFilter = "all"; state.drillCursor = 0; resetDrillQuestionState(); render(); }
+              }, "Browse All Drills →")
+            )
+          );
+          stage.replaceChildren(filterStrip, emptySheet);
+          return;
+        }
+
+        const header = el("div", { class: "sheet-header" },
+          el("div", { class: "eyebrow-row" },
+            el("span", { class: "eyebrow" }, `${catLabel(drill.cat)} · ${drill.label}`),
+            el("span", { class: "counter-badge" }, `${state.drillCursor + 1} / ${list.length}`)
+          ),
+          el("h1", {}, drill.type === "inline" ? "Complete the Article & Adjective Endings" : "Solve This Problem")
+        );
+
+        const body = el("div", { class: "stack-md" });
+        let canCheck = false;
+
+        if (drill.type === "inline") {
+          const sentence = el("p", { class: "inline-sentence", lang: "de" });
+          let slotIdx = 0;
+          drill.parts.forEach((part) => {
+            if (typeof part === "string") {
+              sentence.append(document.createTextNode(part));
+            } else {
+              const i = slotIdx++;
+              const val = state.drillInputs[i] ?? "";
+              const isZero = part.ans === "-";
+              const slotOk = state.drillChecked && (isZero ? (val.trim() === "" || val.trim() === "-" || val.trim() === "0") : val.trim().toLowerCase() === part.ans.toLowerCase());
+              const cls = `inline-slot ${!state.drillChecked && i === 0 ? "is-active" : ""} ${state.drillChecked ? (slotOk ? "is-correct" : "is-wrong") : ""}`;
+              const inp = el("input", {
+                type: "text",
+                class: cls,
+                value: val,
+                disabled: state.drillChecked,
+                placeholder: "…",
+                "aria-label": `${part.role === "art" ? "Article" : "Adjective"} ending after ${part.pre}`,
+                maxLength: 5,
+                onFocus: (e) => {
+                  sentence.querySelectorAll(".inline-slot").forEach((s) => s.classList.remove("is-active"));
+                  e.target.classList.add("is-active");
+                },
+                onInput: (e) => {
+                  state.drillInputs[i] = e.target.value;
+                  const checkBtn = document.getElementById("drill-check-btn");
+                  if (checkBtn) checkBtn.disabled = !hasInlineInput(drill);
+                },
+                onKeydown: (e) => {
+                  if (e.key === "Enter" && !state.drillChecked && hasInlineInput(drill)) checkCurrentDrill(drill);
+                }
+              });
+              const chunk = el("span", { class: "inline-chunk" }, part.pre, inp);
+              sentence.append(chunk);
+            }
+          });
+          canCheck = hasInlineInput(drill);
+          body.append(sentence, el("p", { class: "muted" }, "Tip: Type '-' or leave blank when an indefinite article has zero ending (ein)."));
+        } else if (drill.type === "choice") {
+          const promptP = el("p", { class: "inline-sentence", lang: "de" });
+          appendSafeInlinePrompt(promptP, drill.prompt);
+          const keys = ["A", "B", "C", "D"];
+          const choices = el("div", { class: "choice-stack" },
+            drill.options.map((opt, idx) => {
+              const selected = state.drillChoice === opt;
+              let cls = "choice-card";
+              if (state.drillChecked) {
+                if (opt === drill.correct) cls += " is-correct";
+                else if (selected) cls += " is-wrong";
+              }
+              return el("button", {
+                type: "button",
+                class: cls,
+                disabled: state.drillChecked,
+                "aria-pressed": selected ? "true" : "false",
+                onClick: () => { state.drillChoice = opt; render(); }
+              }, el("span", { class: "choice-key" }, keys[idx] || String(idx + 1)), el("span", { lang: "de" }, opt));
+            })
+          );
+          canCheck = Boolean(state.drillChoice);
+          body.append(promptP, choices);
+        } else if (drill.type === "text") {
+          const promptP = el("p", { class: "inline-sentence", lang: "de" });
+          appendSafeInlinePrompt(promptP, drill.prompt);
+          const inp = el("input", {
+            type: "text",
+            class: "text-input",
+            lang: "de",
+            value: state.drillInputs[0] ?? "",
+            placeholder: drill.placeholder || "Antwort eingeben …",
+            disabled: state.drillChecked,
+            "aria-label": "German sentence answer",
+            onFocus: (e) => { state.activeInputRef = e.target; },
+            onInput: (e) => {
+              state.drillInputs[0] = e.target.value;
+              const checkBtn = document.getElementById("drill-check-btn");
+              if (checkBtn) checkBtn.disabled = !e.target.value.trim();
+            },
+            onKeydown: (e) => {
+              if (e.key === "Enter" && !state.drillChecked && (state.drillInputs[0] ?? "").trim()) checkCurrentDrill(drill);
+            }
+          });
+          state.activeInputRef = inp;
+          canCheck = Boolean((state.drillInputs[0] ?? "").trim());
+          body.append(promptP, inp, createUmlautBar(() => inp));
+        } else if (drill.type === "dual") {
+          const segs = drill.prompt.split("___");
+          const promptP = el("p", { class: "inline-sentence", lang: "de" });
+          const inputs = [];
+          segs.forEach((seg, idx) => {
+            promptP.append(document.createTextNode(seg));
+            if (idx < drill.blanks.length) {
+              const [expected, hintLabel] = drill.blanks[idx];
+              const val = state.drillInputs[idx] ?? "";
+              const slotOk = state.drillChecked && normalizeAnswer(val, true) === normalizeAnswer(expected, true);
+              const inp = el("input", {
+                type: "text",
+                class: `dual-slot ${state.drillChecked ? (slotOk ? "is-correct" : "is-wrong") : ""}`,
+                lang: "de",
+                value: val,
+                placeholder: hintLabel,
+                disabled: state.drillChecked,
+                "aria-label": `Blank ${idx + 1}: ${hintLabel}`,
+                onFocus: (e) => { state.activeInputRef = e.target; },
+                onInput: (e) => {
+                  state.drillInputs[idx] = e.target.value;
+                  const checkBtn = document.getElementById("drill-check-btn");
+                  if (checkBtn) checkBtn.disabled = !((state.drillInputs[0] ?? "").trim() && (state.drillInputs[1] ?? "").trim());
+                },
+                onKeydown: (e) => {
+                  if (e.key === "Enter" && !state.drillChecked && (state.drillInputs[0] ?? "").trim() && (state.drillInputs[1] ?? "").trim()) {
+                    checkCurrentDrill(drill);
+                  }
+                }
+              });
+              inputs.push(inp);
+              promptP.append(inp);
+            }
+          });
+          state.activeInputRef = inputs[0];
+          canCheck = Boolean((state.drillInputs[0] ?? "").trim() && (state.drillInputs[1] ?? "").trim());
+          body.append(promptP, createUmlautBar(() => state.activeInputRef || inputs[0]));
+        } else if (drill.type === "bank") {
+          const promptP = el("p", { class: "inline-sentence", lang: "de" });
+          const selectedWord = state.drillInputs[0] ?? "";
+          const parts = drill.prompt.split("___");
+          promptP.append(parts[0]);
+          promptP.append(el("strong", {
+            class: "hl-art",
+            lang: "de"
+          }, selectedWord ? ` ${selectedWord} ` : " [ Wort wählen ] "));
+          if (parts[1]) promptP.append(parts[1]);
+
+          const bankBox = el("div", { class: "wortkasten", role: "group", "aria-label": "Wortkasten Gefühle" },
+            state.profile.gefuehle_bank.map((word) => el("button", {
+              type: "button",
+              class: "word-chip",
+              lang: "de",
+              disabled: state.drillChecked,
+              "aria-pressed": selectedWord === word ? "true" : "false",
+              onClick: () => {
+                state.drillInputs[0] = word;
+                render();
+              }
+            }, word))
+          );
+          canCheck = Boolean(selectedWord.trim());
+          body.append(promptP, bankBox);
+        }
+
+        if (state.drillShowHint && !state.drillChecked) {
+          body.append(el("div", { class: "callout callout--blue" },
+            el("div", { class: "callout-title" }, "Why? Hint"),
+            el("p", {}, buildDrillHint(drill))
+          ));
+        }
+
+        if (state.drillChecked && state.drillResult) {
+          const { passed, expectedDisplay } = state.drillResult;
+          body.append(el("div", { class: `callout ${passed ? "callout--green" : "callout--red"}` },
+            el("div", { class: "callout-title" }, passed ? "✓ Correct" : `✕ Answer: ${expectedDisplay}`),
+            el("p", {}, drill.diag)
+          ));
+        }
+
+        const actions = el("div", { class: "sheet-actions" },
+          !state.drillChecked
+            ? el("button", {
+                type: "button",
+                class: "btn-secondary",
+                "aria-expanded": state.drillShowHint ? "true" : "false",
+                onClick: () => { state.drillShowHint = !state.drillShowHint; render(); }
+              }, state.drillShowHint ? "Hide Hint" : "Why? Hint")
+            : el("button", {
+                type: "button",
+                class: "btn-secondary",
+                onClick: () => { resetDrillQuestionState(); render(); }
+              }, "Try Again"),
+          !state.drillChecked
+            ? el("button", {
+                id: "drill-check-btn",
+                type: "button",
+                class: "btn-primary",
+                disabled: !canCheck,
+                onClick: () => checkCurrentDrill(drill)
+              }, "Check Answer")
+            : el("button", {
+                type: "button",
+                class: "btn-primary",
+                onClick: () => {
+                  const nextList = getFilteredDrills();
+                  if (nextList.length > 0) {
+                    state.drillCursor = (state.drillCursor + 1) % nextList.length;
+                  } else {
+                    state.drillCursor = 0;
+                  }
+                  resetDrillQuestionState();
+                  render();
+                }
+              }, "Next Problem →")
+        );
+
+        const sheet = el("article", { class: "sheet" }, header, body, actions);
+        stage.replaceChildren(filterStrip, sheet);
+      }
+
+      function hasInlineInput(drill) {
+        const slots = drill.parts.filter((p) => isPlainObject(p));
+        return slots.some((s, idx) => s.ans === "-" || Boolean((state.drillInputs[idx] ?? "").trim()));
+      }
+
+      // =========================================================================
+      // MODE 3: READ (1 passage + 1 active MC question + Trap Radar)
+      // =========================================================================
+      function appendTrapHighlightedText(container, text) {
+        const trapRegex = /(\b(?:nicht|kein|keine|keinen|nie|nur|ohne|früher|später|vielleicht|schon|bald|bis\s+\w+|ab\s+[\d:]+\s*Uhr|vor\s+zwei\s+Jahren|fast\s+\d+\s+Jahre|\d+\s+Jahre|als\s+Kind|später\s+als\s+\d+\s*Uhr)\b)/gi;
+        let last = 0;
+        let m;
+        while ((m = trapRegex.exec(text)) !== null) {
+          if (m.index > last) container.append(document.createTextNode(text.slice(last, m.index)));
+          container.append(el("mark", { class: "trap-mark" }, m[0]));
+          last = trapRegex.lastIndex;
+        }
+        if (last < text.length) container.append(document.createTextNode(text.slice(last)));
+      }
+
+      function renderRead() {
+        const sets = state.profile.reading_sets;
+        const pIdx = Math.min(state.readPassageIdx, sets.length - 1);
+        const set = sets[pIdx];
+        const qIdx = Math.min(state.readQuestionIdx, set.questions.length - 1);
+        const question = set.questions[qIdx];
+
+        const passageBody = el("p", { class: "passage-body", lang: "de" });
+        if (state.trapRadarOn) appendTrapHighlightedText(passageBody, set.passage);
+        else passageBody.textContent = set.passage;
+
+        const passageSheet = el("article", { class: "sheet" },
+          el("div", { class: "control-strip" },
+            el("div", { class: "pill-row", role: "group", "aria-label": "Reading passages" },
+              sets.map((s, i) => el("button", {
+                type: "button",
+                class: "pill-btn",
+                "aria-pressed": i === pIdx ? "true" : "false",
+                onClick: () => {
+                  state.readPassageIdx = i;
+                  state.readQuestionIdx = 0;
+                  state.readChoice = null;
+                  state.readChecked = false;
+                  render();
+                }
+              }, `Text ${i + 1}`))
+            ),
+            el("button", {
+              type: "button",
+              class: "pill-btn",
+              "aria-pressed": state.trapRadarOn ? "true" : "false",
+              onClick: () => { state.trapRadarOn = !state.trapRadarOn; render(); }
+            }, state.trapRadarOn ? "Trap Radar: ON" : "Activate Trap Radar")
+          ),
+          el("div", { class: "sheet-header" },
+            el("span", { class: "eyebrow" }, "Reading Comprehension"),
+            el("h1", { lang: "de" }, set.title)
+          ),
+          passageBody,
+          state.trapRadarOn
+            ? el("div", { class: "callout callout--ochre" },
+                el("div", { class: "callout-title" }, "Trap Radar Active"),
+                el("p", {}, "Highlighted negations (nicht/kein/ohne), deadlines (bis/ab), and time shifts (früher vs. heute vs. später) — verify paraphrased meaning before picking.")
+              )
+            : null
+        );
+
+        const questionSheet = el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("div", { class: "eyebrow-row" },
+              el("span", { class: "eyebrow" }, "Comprehension Check"),
+              el("span", { class: "counter-badge" }, `Question ${qIdx + 1} / ${set.questions.length}`)
+            ),
+            el("h2", { lang: "de" }, question.q)
+          ),
+          el("div", { class: "choice-stack" },
+            question.opts.map((opt, idx) => {
+              const selected = state.readChoice === idx;
+              let cls = "choice-card";
+              if (state.readChecked) {
+                if (idx === question.correct) cls += " is-correct";
+                else if (selected) cls += " is-wrong";
+              }
+              return el("button", {
+                type: "button",
+                class: cls,
+                disabled: state.readChecked,
+                "aria-pressed": selected ? "true" : "false",
+                onClick: () => { state.readChoice = idx; render(); }
+              }, el("span", { class: "choice-key" }, String.fromCharCode(65 + idx)), el("span", { lang: "de" }, opt));
+            })
+          ),
+          state.readChecked
+            ? el("div", { class: `callout ${state.readChoice === question.correct ? "callout--green" : "callout--red"}` },
+                el("div", { class: "callout-title" }, state.readChoice === question.correct ? "✓ Accurate Paraphrase Match" : "✕ Trap Alert"),
+                el("p", { lang: "de" }, question.why)
+              )
+            : null,
+          el("div", { class: "sheet-actions" },
+            el("span", { class: "muted" }, set.questions.length > 1 ? `Passage ${pIdx + 1}, Q${qIdx + 1}` : `Passage ${pIdx + 1} of ${sets.length}`),
+            !state.readChecked
+              ? el("button", {
+                  type: "button",
+                  class: "btn-primary",
+                  disabled: state.readChoice === null,
+                  onClick: () => { state.readChecked = true; render(); }
+                }, "Check Answer")
+              : el("button", {
+                  type: "button",
+                  class: "btn-primary",
+                  onClick: () => {
+                    if (qIdx + 1 < set.questions.length) {
+                      state.readQuestionIdx = qIdx + 1;
+                    } else {
+                      state.readPassageIdx = (pIdx + 1) % sets.length;
+                      state.readQuestionIdx = 0;
+                    }
+                    state.readChoice = null;
+                    state.readChecked = false;
+                    render();
+                  }
+                }, qIdx + 1 < set.questions.length ? "Next Question →" : "Next Passage →")
+          )
+        );
+
+        stage.replaceChildren(passageSheet, questionSheet);
+      }
+
+      // =========================================================================
+      // MODE 4: EMAIL (party / formal + live German rubric + model_upgraded)
+      // =========================================================================
+      function evaluateEmailRubric(text, isFormal) {
+        const clean = text.trim();
+        const words = clean ? clean.split(/\s+/).length : 0;
+
+        const hasInformalGreeting = /^(hallo|liebe[r]?|hi)\b/im.test(clean);
+        const hasFormalGreeting = /(sehr geehrte[r]?|guten tag|hallo (frau|herr))/i.test(clean);
+        const hasDuForms = /\b(du|dir|dich|dein|deine|deinen|deiner|deinem)\b/i.test(clean);
+        const hasSieForms = /\b(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer)\b/.test(clean);
+
+        const bullet1 = /(dank|einladung|freue|komme|zusagen|absagen|leider nicht|zeit)/i.test(clean);
+        const bullet2 = isFormal
+          ? /(mitbringen|bringe|kuchen|salat|getränk|wein|obst|essen|snack|etwas)/i.test(clean)
+          : /(\d{1,2}[:.]?\d{0,2}\s*uhr|gegen\s+\d|um\s+\d|komme\s+um|komme\s+gegen|später|pünktlich)/i.test(clean);
+        const bullet3 = isFormal
+          ? /(\?|wie lange|dauer|bis wann|begleitung|mitbringen|darf|kann)/i.test(clean)
+          : /(mitbringen|bringe|soll ich|kuchen|salat|wein|bier|getränk|etwas|kleinigkeit|\?)/i.test(clean);
+
+        const hasHabstBug = /\bhabst\b/i.test(clean);
+        const hasModalInfBug = /\b(will|kann|möchte|muss|soll|darf)\s+(komme|mache|gehe|bleibe|bringe|sage|schreibe)\b/i.test(clean);
+        const hasBesteBug = /\bbeste\s*,?\s*$/im.test(clean);
+        const hasGoodClosing = isFormal
+          ? /(mit freundlichen grüßen|viele grüße)/i.test(clean)
+          : /(liebe grüße|viele grüße|bis (sonntag|freitag|samstag|bald)|lg)/i.test(clean);
+
+        const results = [];
+
+        if (!clean) {
+          results.push({ status: "neutral", text: "Start typing your German reply to activate the live A2.1 rubric." });
+          return { words, results };
+        }
+
+        // 1. Greeting & Register
+        if (isFormal) {
+          results.push({
+            status: hasFormalGreeting && !hasDuForms ? "pass" : "warn",
+            text: hasDuForms
+              ? "Register slip: You used informal 'du/dir/dein' in a Formal (Sie) email."
+              : hasFormalGreeting
+                ? "Formal greeting detected (Sehr geehrte / Guten Tag / Frau)."
+                : "Add a formal greeting (e.g. 'Sehr geehrte Frau Weber,' or 'Guten Tag Frau Weber,')."
+          });
+        } else {
+          results.push({
+            status: hasInformalGreeting && !hasSieForms ? "pass" : "warn",
+            text: hasSieForms
+              ? "Register slip: You used formal 'Sie/Ihnen/Ihr' in an Informal (du) email."
+              : hasInformalGreeting
+                ? "Informal greeting matches 'du' register."
+                : "Start with an informal greeting (e.g. 'Hallo Anna,' or 'Liebe Anna,')."
+          });
+        }
+
+        // 2. 3 Bullets
+        results.push({
+          status: bullet1 ? "pass" : "warn",
+          text: bullet1 ? "Bullet 1 covered: Thanks + RSVP (kommen/absagen)." : "Bullet 1 missing: Thank for the invitation + say if you are coming."
+        });
+        results.push({
+          status: bullet2 ? "pass" : "warn",
+          text: bullet2
+            ? (isFormal ? "Bullet 2 covered: Stated what you will bring." : "Bullet 2 covered: Specific arrival time included.")
+            : (isFormal ? "Bullet 2 missing: Say what you will bring." : "Bullet 2 missing: Mention exact arrival time (e.g. 'gegen 16:30 Uhr').")
+        });
+        results.push({
+          status: bullet3 ? "pass" : "warn",
+          text: bullet3
+            ? (isFormal ? "Bullet 3 covered: Question included." : "Bullet 3 covered: Asked/stated what to bring.")
+            : (isFormal ? "Bullet 3 missing: Ask a polite question (use '?')." : "Bullet 3 missing: Ask or say what you are bringing.")
+        });
+
+        // 3. Bug catches from Khoi's profile
+        if (hasHabstBug) results.push({ status: "fail", text: "Verb bug: Replace 'habst' with 'hast' (or 'habe')." });
+        if (hasModalInfBug) results.push({ status: "fail", text: "Modal + Infinitive bug: After will/kann/möchte, the second verb ends in -en (e.g. 'will kommen', not 'will komme')." });
+        if (hasBesteBug) results.push({ status: "fail", text: "Sign-off bug: Avoid English-style 'Beste,' — use 'Liebe Grüße' (du) or 'Mit freundlichen Grüßen' (Sie)." });
+        if (!hasHabstBug && !hasModalInfBug && !hasBesteBug) {
+          results.push({
+            status: hasGoodClosing ? "pass" : "warn",
+            text: hasGoodClosing ? "Closing matches register + zero modal/conjugation traps found." : "Add a closing ('Liebe Grüße' for du; 'Mit freundlichen Grüßen' for Sie)."
+          });
+        }
+
+        results.push({
+          status: words >= 25 ? "pass" : "neutral",
+          text: `Length: ${words} words (A2.1 Task 7 target: 25–45 words).`
+        });
+
+        return { words, results };
+      }
+
+      function renderEmail() {
+        const prompts = state.profile.email_prompts;
+        const prompt = prompts[state.emailKind];
+        const draft = state.emailDrafts[state.emailKind] || "";
+        const rubric = evaluateEmailRubric(draft, prompt.formal);
+
+        const promptCard = el("article", { class: "sheet" },
+          el("div", { class: "control-strip" },
+            el("div", { class: "pill-row", role: "group", "aria-label": "Email register" },
+              el("button", {
+                type: "button",
+                class: "pill-btn",
+                "aria-pressed": state.emailKind === "party" ? "true" : "false",
+                onClick: () => { state.emailKind = "party"; render(); }
+              }, prompts.party.label),
+              el("button", {
+                type: "button",
+                class: "pill-btn",
+                "aria-pressed": state.emailKind === "formal" ? "true" : "false",
+                onClick: () => { state.emailKind = "formal"; render(); }
+              }, prompts.formal.label)
+            ),
+            el("button", {
+              type: "button",
+              class: "btn-secondary btn-compact",
+              "aria-expanded": state.emailShowModel ? "true" : "false",
+              onClick: () => { state.emailShowModel = !state.emailShowModel; render(); }
+            }, state.emailShowModel ? "Hide Model Upgraded" : "Show Model Upgraded")
+          ),
+          el("div", { class: "sheet-header" },
+            el("span", { class: "eyebrow" }, `Task 7 Email · ${prompt.label}`),
+            el("h1", {}, "Read Prompt & Hit All 3 Bullets")
+          ),
+          el("blockquote", { class: "callout", lang: "de" },
+            el("p", {}, prompt.passage)
+          ),
+          el("ul", { class: "stack-sm" },
+            prompt.points.map((pt, i) => el("li", {}, el("strong", {}, `Bullet ${i + 1}: `), el("span", { lang: "de" }, pt)))
+          ),
+          state.emailShowModel
+            ? el("div", { class: "stack-sm" },
+                el("span", { class: "eyebrow eyebrow--ochre" }, "Annotated Model Reply (model_upgraded)"),
+                el("div", { class: "model-box", lang: "de" }, prompts.model_upgraded)
+              )
+            : null
+        );
+
+        const rubricContainer = el("div", { class: "rubric-list", id: "email-rubric-list", "aria-live": "polite" });
+        function refreshRubric(textVal) {
+          const updated = evaluateEmailRubric(textVal, prompt.formal);
+          rubricContainer.replaceChildren(
+            ...updated.results.map((r) => {
+              const icon = r.status === "pass" ? "✓" : r.status === "fail" ? "✕" : r.status === "warn" ? "!" : "•";
+              return el("div", { class: `rubric-item ${r.status === "neutral" ? "" : "is-" + r.status}` },
+                el("strong", { "aria-hidden": "true" }, icon),
+                el("span", {}, r.text)
+              );
+            })
+          );
+        }
+
+        const textarea = el("textarea", {
+          id: "email-draft-input",
+          class: "text-area",
+          lang: "de",
+          rows: 6,
+          value: draft,
+          placeholder: prompt.formal ? "Sehr geehrte Frau Weber,\n\nvielen Dank für …" : "Hallo Anna,\n\nvielen Dank für deine Einladung! …",
+          onInput: (e) => {
+            state.emailDrafts[state.emailKind] = e.target.value;
+            refreshRubric(e.target.value);
+          }
+        });
+
+        const composeCard = el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("label", { for: "email-draft-input", class: "eyebrow" }, "Compose & Live Rubric Checker"),
+            el("h2", {}, "Write Your Response")
+          ),
+          textarea,
+          createUmlautBar(() => textarea),
+          rubricContainer
+        );
+
+        refreshRubric(draft);
+        stage.replaceChildren(promptCard, composeCard);
+      }
+
+      // =========================================================================
+      // MODE 5: MOCK (15-min timer + 1 question at a time + final score + auto-queue)
+      // =========================================================================
+      function finishMock(timedOut = false) {
+        stopMockTimer();
+        state.mockFinished = true;
+        const items = state.profile.mock_items;
+        let queued = 0;
+
+        items.forEach((item, idx) => {
+          const userAns = state.mockAnswers[idx] ?? "";
+          if (!isMockItemCorrect(item, userAns) && item.drillRef) {
+            state.missedDrillIds.add(item.drillRef);
+            queued++;
+          }
+        });
+
+        state.mockQueuedCount = queued;
+        if (timedOut) announce("Mock exam time expired. Final score ready.");
+        render();
+      }
+
+      function isMockItemCorrect(item, userAns) {
+        if (!userAns || !String(userAns).trim()) return false;
+        if (item.kind === "choice") return userAns === item.ans;
+        const accepted = Array.isArray(item.answers) && item.answers.length > 0 ? item.answers : [item.ans];
+        const normUser = normalizeAnswer(userAns, false);
+        return accepted.some((a) => normalizeAnswer(a, false) === normUser);
+      }
+
+      function restartMock() {
+        stopMockTimer();
+        state.mockIdx = 0;
+        state.mockAnswers = {};
+        state.mockSecondsLeft = 15 * 60;
+        state.mockPaused = false;
+        state.mockFinished = false;
+        state.mockQueuedCount = 0;
+        render();
+      }
+
+      function renderMock() {
+        const items = state.profile.mock_items;
+
+        if (state.mockFinished) {
+          let score = 0;
+          const reviewItems = items.map((item, idx) => {
+            const userAns = state.mockAnswers[idx] || "— (skipped)";
+            const ok = isMockItemCorrect(item, state.mockAnswers[idx]);
+            if (ok) score++;
+            return { item, idx, userAns, ok };
+          });
+          const pct = Math.round((score / items.length) * 100);
+          const missedOnly = reviewItems.filter((r) => !r.ok);
+
+          const summarySheet = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("span", { class: "eyebrow" }, "Mock Exam Complete"),
+              el("h1", {}, `Score: ${score} / ${items.length} (${pct}%)`)
+            ),
+            el("div", { class: `callout ${state.mockQueuedCount > 0 ? "callout--ochre" : "callout--green"}` },
+              el("div", { class: "callout-title" }, state.mockQueuedCount > 0 ? `Auto-Queued ${state.mockQueuedCount} Missed Drill(s)` : "Clean Sweep!"),
+              el("p", {}, state.mockQueuedCount > 0
+                ? "Every missed question with a linked concept has been added to Drill → Replay for targeted recovery."
+                : "Zero linked errors found. Review any remaining details or retake the mock anytime.")
+            ),
+            el("div", { class: "sheet-actions" },
+              el("button", { type: "button", class: "btn-secondary", onClick: restartMock }, "Retake Mock"),
+              state.missedDrillIds.size > 0
+                ? el("button", {
+                    type: "button",
+                    class: "btn-primary",
+                    onClick: () => {
+                      state.drillFilter = "replay";
+                      state.drillCursor = 0;
+                      resetDrillQuestionState();
+                      setMode("drill");
+                    }
+                  }, `Replay Missed in Drill (${state.missedDrillIds.size}) →`)
+                : null
+            )
+          );
+
+          const missedCard = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("span", { class: "eyebrow eyebrow--ochre" }, "Diagnostic Breakdown"),
+              el("h2", {}, missedOnly.length ? `${missedOnly.length} Items to Review` : "All 16 Answers Correct")
+            ),
+            missedOnly.length
+              ? el("ul", { class: "weakness-list" },
+                  missedOnly.map(({ item, idx, userAns }) => el("li", { class: "weakness-card" },
+                    el("span", { class: "eyebrow eyebrow--ochre" }, `Q${idx + 1} · ${item.label}`),
+                    el("p", { lang: "de" }, item.q),
+                    el("p", {}, el("strong", {}, "Your answer: "), userAns),
+                    el("p", {}, el("strong", {}, "Expected: "), el("span", { lang: "de" }, item.ans))
+                  ))
+                )
+              : el("p", { class: "muted" }, "No missed questions in this attempt.")
+          );
+
+          stage.replaceChildren(summarySheet, missedCard);
+          return;
+        }
+
+        ensureMockTimer();
+        const idx = Math.min(state.mockIdx, items.length - 1);
+        const item = items[idx];
+        const currentAns = state.mockAnswers[idx] ?? "";
+
+        const topStrip = el("div", { class: "control-strip" },
+          el("span", { class: "counter-badge" }, `Question ${idx + 1} of ${items.length}`),
+          el("div", { class: "pill-row" },
+            el("span", {
+              id: "mock-timer-readout",
+              class: `timer-pill ${state.mockSecondsLeft <= 120 ? "is-low" : ""}`,
+              "aria-label": "Remaining mock exam time"
+            }, formatClock(state.mockSecondsLeft)),
+            el("button", {
+              type: "button",
+              class: "btn-secondary btn-compact",
+              onClick: () => {
+                state.mockPaused = !state.mockPaused;
+                if (state.mockPaused) stopMockTimer();
+                else ensureMockTimer();
+                render();
+              }
+            }, state.mockPaused ? "Resume" : "Pause"),
+            el("button", { type: "button", class: "btn-secondary btn-compact", onClick: restartMock }, "Reset")
+          )
+        );
+
+        const body = el("div", { class: "stack-md" });
+        if (item.kind === "choice") {
+          body.append(
+            el("div", { class: "choice-stack" },
+              item.opts.map((opt, i) => el("button", {
+                type: "button",
+                class: "choice-card",
+                "aria-pressed": currentAns === opt ? "true" : "false",
+                onClick: () => { state.mockAnswers[idx] = opt; render(); }
+              }, el("span", { class: "choice-key" }, String.fromCharCode(65 + i)), el("span", { lang: "de" }, opt)))
+            )
+          );
+        } else {
+          const isLastItem = idx === items.length - 1;
+          const inp = el("input", {
+            type: "text",
+            class: "text-input",
+            lang: "de",
+            value: currentAns,
+            placeholder: "Antwort schreiben …",
+            "aria-label": "Mock exam text answer",
+            onInput: (e) => { state.mockAnswers[idx] = e.target.value; },
+            onKeydown: (e) => {
+              if (e.key === "Enter") {
+                if (isLastItem) finishMock(false);
+                else { state.mockIdx = idx + 1; render(); }
+              }
+            }
+          });
+          body.append(inp, createUmlautBar(() => inp));
+        }
+
+        const isLast = idx === items.length - 1;
+        const questionSheet = el("article", { class: "sheet" },
+          el("div", { class: "sheet-header" },
+            el("span", { class: "eyebrow" }, `15-Min Exam Simulation · ${item.label}`),
+            el("h1", { lang: "de" }, item.q)
+          ),
+          body,
+          el("div", { class: "sheet-actions" },
+            el("button", {
+              type: "button",
+              class: "btn-secondary",
+              disabled: idx === 0,
+              onClick: () => { state.mockIdx = Math.max(0, idx - 1); render(); }
+            }, "← Previous"),
+            el("div", { class: "sheet-actions-group" },
+              !isLast
+                ? el("button", {
+                    type: "button",
+                    class: "btn-secondary",
+                    onClick: () => finishMock(false)
+                  }, "Finish Early")
+                : null,
+              el("button", {
+                type: "button",
+                class: "btn-primary",
+                onClick: () => {
+                  if (isLast) finishMock(false);
+                  else { state.mockIdx = idx + 1; render(); }
+                }
+              }, isLast ? "Submit Mock Exam →" : "Next Question →")
+            )
+          )
+        );
+
+        stage.replaceChildren(topStrip, questionSheet);
+      }
+
+      // =========================================================================
+      // MODE 6: REVIEW (Weakness map + 4-tier declension + connector matrix + 20s checklist)
+      // =========================================================================
+      function buildDeclensionTable(caption, headers, rows) {
+        return el("div", { tabindex: "0", role: "region", "aria-label": caption, class: "table-wrapper" },
+          el("table", { class: "data-table data-table--stackable" },
+            el("caption", {}, caption),
+            el("thead", {},
+              el("tr", {}, headers.map((h) => el("th", { scope: "col" }, h)))
+            ),
+            el("tbody", {},
+              rows.map((row) => el("tr", {},
+                el("th", { scope: "row" }, row.caseName),
+                row.cells.map((cell, ci) => el("td", {
+                  class: cell.cls || "",
+                  lang: "de",
+                  dataset: { col: headers[ci + 1] }
+                },
+                  el("span", {},
+                    cell.text,
+                    cell.tag ? el("span", { class: `cell-tag ${cell.tagCls}` }, cell.tag) : null
+                  )
+                ))
+              ))
+            )
+          )
+        );
+      }
+
+      function renderReview() {
+        const tabs = [
+          { id: "weakness", label: "Weakness Map" },
+          { id: "declension", label: "4-Tier Declension" },
+          { id: "connectors", label: "Connector Matrix" },
+          { id: "checklist", label: "20s Checklist" }
+        ];
+
+        const strip = el("div", { class: "control-strip" },
+          el("div", { class: "pill-row", role: "group", "aria-label": "Review reference sections" },
+            tabs.map((t) => el("button", {
+              type: "button",
+              class: "pill-btn",
+              "aria-pressed": state.reviewTab === t.id ? "true" : "false",
+              onClick: () => { state.reviewTab = t.id; render(); }
+            }, t.label))
+          )
+        );
+
+        let sheet;
+        if (state.reviewTab === "weakness") {
+          const map = state.profile.learner.weakness_map;
+          const catsSet = new Set(state.profile.learner.priority_categories);
+          sheet = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("span", { class: "eyebrow" }, `${state.profile.learner.name}'s Diagnostic Profile`),
+              el("h1", {}, "Priority Weakness Map"),
+              el("p", { class: "muted" }, state.profile.learner.focus_summary)
+            ),
+            el("ul", { class: "weakness-list" },
+              map.map((w) => el("li", { class: "weakness-card" },
+                el("div", { class: "eyebrow-row" },
+                  el("span", { class: "eyebrow eyebrow--ochre" }, `Rank #${w.rank} · ${catLabel(w.id)}`),
+                  catsSet.has(w.id)
+                    ? el("button", {
+                        type: "button",
+                        class: "btn-secondary btn-compact",
+                        onClick: () => {
+                          state.drillFilter = w.id;
+                          state.drillCursor = 0;
+                          resetDrillQuestionState();
+                          setMode("drill");
+                        }
+                      }, "Drill this →")
+                    : null
+                ),
+                el("strong", {}, w.bug),
+                el("p", {}, el("strong", {}, "Evidence: "), el("span", { class: "mono" }, w.evidence)),
+                el("p", {}, el("strong", {}, "Fix: "), w.fix)
+              ))
+            )
+          );
+        } else if (state.reviewTab === "declension") {
+          const headers = ["Case", "Maskulin (der)", "Neutrum (das)", "Feminin (die)", "Plural (die)"];
+          const t1 = buildDeclensionTable("Tier 1 · Bestimmter Artikel (5-Box -e vs. Outside -en)", headers, [
+            { caseName: "Nominativ", cells: [
+              { text: "der rote", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "das gute", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "die weiße", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "die netten", tag: "-en", tagCls: "cell-tag--out" }
+            ]},
+            { caseName: "Akkusativ", cells: [
+              { text: "den roten", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "das gute", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "die weiße", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "die netten", tag: "-en", tagCls: "cell-tag--out" }
+            ]},
+            { caseName: "Dativ", cells: [
+              { text: "dem roten", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "dem guten", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "der weißen", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "den netten (-n)", tag: "-en", tagCls: "cell-tag--out" }
+            ]}
+          ]);
+
+          const t2 = buildDeclensionTable("Tier 2 · Unbestimmt / Possessiv (ein / mein / kein)", headers, [
+            { caseName: "Nominativ", cells: [
+              { text: "ein großer", cls: "cell-signal", tag: "-er", tagCls: "cell-tag--sig" },
+              { text: "ein großes", cls: "cell-signal", tag: "-es", tagCls: "cell-tag--sig" },
+              { text: "eine weiße", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "meine netten", tag: "-en", tagCls: "cell-tag--out" }
+            ]},
+            { caseName: "Akkusativ", cells: [
+              { text: "einen großen", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "ein großes", cls: "cell-signal", tag: "-es", tagCls: "cell-tag--sig" },
+              { text: "eine weiße", cls: "cell-box5", tag: "-e", tagCls: "cell-tag--5box" },
+              { text: "meine netten", tag: "-en", tagCls: "cell-tag--out" }
+            ]},
+            { caseName: "Dativ", cells: [
+              { text: "einem großen", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "einem großen", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "einer weißen", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "meinen netten", tag: "-en", tagCls: "cell-tag--out" }
+            ]}
+          ]);
+
+          const t3 = buildDeclensionTable("Tier 3 · Ohne Artikel (Adjective Steals Article Ending)", headers, [
+            { caseName: "Nominativ", cells: [
+              { text: "kalter Tee", cls: "cell-signal", tag: "-er", tagCls: "cell-tag--sig" },
+              { text: "frisches Brot", cls: "cell-signal", tag: "-es", tagCls: "cell-tag--sig" },
+              { text: "warme Suppe", cls: "cell-signal", tag: "-e", tagCls: "cell-tag--sig" },
+              { text: "günstige Preise", cls: "cell-signal", tag: "-e", tagCls: "cell-tag--sig" }
+            ]},
+            { caseName: "Akkusativ", cells: [
+              { text: "kalten Tee", tag: "-en", tagCls: "cell-tag--out" },
+              { text: "frisches Brot", cls: "cell-signal", tag: "-es", tagCls: "cell-tag--sig" },
+              { text: "warme Suppe", cls: "cell-signal", tag: "-e", tagCls: "cell-tag--sig" },
+              { text: "günstige Preise", cls: "cell-signal", tag: "-e", tagCls: "cell-tag--sig" }
+            ]},
+            { caseName: "Dativ", cells: [
+              { text: "kaltem Tee", tag: "-em", tagCls: "cell-tag--out" },
+              { text: "frischem Brot", tag: "-em", tagCls: "cell-tag--out" },
+              { text: "warmer Suppe", tag: "-er", tagCls: "cell-tag--out" },
+              { text: "günstigen Preisen", tag: "-en", tagCls: "cell-tag--out" }
+            ]}
+          ]);
+
+          const t4 = buildDeclensionTable("Tier 4 · Case Triggers & Prepositions Quick Key", ["Case", "Prepositions", "Verbs / Role"], [
+            { caseName: "Nominativ", cells: [
+              { text: "— (no prep)", tag: "Subj", tagCls: "cell-tag--5box" },
+              { text: "sein, werden, heißen, bleiben (Subject)" }
+            ]},
+            { caseName: "Akkusativ", cells: [
+              { text: "ohne, für, durch, gegen, um", tag: "Akk", tagCls: "cell-tag--sig" },
+              { text: "kaufen, suchen, haben, brauchen, nehmen, finden" }
+            ]},
+            { caseName: "Dativ", cells: [
+              { text: "mit, aus, zu, bei, nach, von, seit", tag: "Dat", tagCls: "cell-tag--out" },
+              { text: "helfen, danken, gefallen, gehören, arbeiten mit" }
+            ]}
+          ]);
+
+          sheet = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("span", { class: "eyebrow" }, "Grammar Reference"),
+              el("h1", {}, "4-Tier Adjective Declension & Trigger System")
+            ),
+            t1, t2, t3, t4
+          );
+        } else if (state.reviewTab === "connectors") {
+          const matrix = state.profile.connector_matrix;
+          sheet = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("span", { class: "eyebrow" }, "Syntax Reference"),
+              el("h1", {}, "Connector & Comparison Matrix")
+            ),
+            el("div", { tabindex: "0", role: "region", "aria-label": "Connector comparison matrix", class: "table-wrapper" },
+              el("table", { class: "data-table data-table--stackable data-table--prose" },
+                el("caption", {}, "Word Order & Meaning Contrast"),
+                el("thead", {},
+                  el("tr", {},
+                    el("th", { scope: "col" }, "Pair"),
+                    el("th", { scope: "col" }, "Left Connector"),
+                    el("th", { scope: "col" }, "Right Connector"),
+                    el("th", { scope: "col" }, "Watch Out")
+                  )
+                ),
+                el("tbody", {},
+                  matrix.map((m) => el("tr", {},
+                    el("th", { scope: "row" }, m.pair),
+                    el("td", { dataset: { col: "Left" } },
+                      el("div", {}, el("strong", { lang: "de" }, m.left.word), " — ", m.left.syntax),
+                      el("div", { class: "muted", lang: "de" }, m.left.example)
+                    ),
+                    el("td", { dataset: { col: "Right" } },
+                      el("div", {}, el("strong", { lang: "de" }, m.right.word), " — ", m.right.syntax),
+                      el("div", { class: "muted", lang: "de" }, m.right.example)
+                    ),
+                    el("td", { dataset: { col: "Watch Out" } }, m.failure_mode)
+                  ))
+                )
+              )
+            )
+          );
+        } else {
+          const allDone = state.checklistDone.size === CHECKLIST_ITEMS.length;
+          sheet = el("article", { class: "sheet" },
+            el("div", { class: "sheet-header" },
+              el("div", { class: "eyebrow-row" },
+                el("span", { class: "eyebrow" }, "Exam-Day Sweep"),
+                el("span", { class: "counter-badge" }, `${state.checklistDone.size} / ${CHECKLIST_ITEMS.length}`)
+              ),
+              el("h1", {}, "20-Second Self-Edit Checklist")
+            ),
+            el("div", { class: "stack-sm" },
+              CHECKLIST_ITEMS.map((item) => {
+                const checked = state.checklistDone.has(item.id);
+                return el("label", { class: "checklist-item" },
+                  el("input", {
+                    type: "checkbox",
+                    checked,
+                    onChange: (e) => {
+                      if (e.target.checked) state.checklistDone.add(item.id);
+                      else state.checklistDone.delete(item.id);
+                      render();
+                    }
+                  }),
+                  el("div", { class: "stack-sm" },
+                    el("strong", {}, item.title),
+                    el("span", { class: "muted" }, item.desc)
+                  )
+                );
+              })
+            ),
+            allDone
+              ? el("div", { class: "callout callout--green" },
+                  el("div", { class: "callout-title" }, "✓ All 5 Exam Checks Verified"),
+                  el("p", {}, "Paper swept cleanly for endings, word order, comparisons, negations, and Task 7 bullets.")
+                )
+              : null,
+            el("div", { class: "sheet-actions" },
+              el("span", { class: "muted" }, "Run this sweep before handing in your exam."),
+              el("button", {
+                type: "button",
+                class: "btn-secondary",
+                disabled: state.checklistDone.size === 0,
+                onClick: () => { state.checklistDone.clear(); render(); }
+              }, "Clear Checklist")
+            )
+          );
+        }
+
+        stage.replaceChildren(strip, sheet);
+      }
+
+      // =========================================================================
+      // PROFILE DIALOG & HOT-RELOAD
+      // =========================================================================
+      const dialog = document.getElementById("profile-dialog");
+      const openProfileBtn = document.getElementById("open-profile-btn");
+      const closeProfileBtn = document.getElementById("close-profile-btn");
+      const fileInput = document.getElementById("profile-file-input");
+      const jsonTextarea = document.getElementById("profile-json-textarea");
+      const validationBox = document.getElementById("profile-validation-box");
+      const applyProfileBtn = document.getElementById("apply-profile-btn");
+      const resetProfileBtn = document.getElementById("reset-profile-btn");
+
+      function showValidationMessage(ok, lines) {
+        validationBox.hidden = false;
+        validationBox.className = `callout ${ok ? "callout--green" : "callout--red"}`;
+        validationBox.replaceChildren(
+          el("div", { class: "callout-title" }, ok ? "✓ Schema valid" : `✕ Validation failed (${lines.length})`),
+          el("ul", { class: "stack-sm" }, lines.slice(0, 8).map((m) => el("li", {}, m)))
+        );
+      }
+
+      function hotReloadProfile(newProfile) {
+        stopMockTimer();
+        state.profile = structuredClone(newProfile);
+        state.connectorPairIdx = 0;
+        state.flippedCards = { left: false, right: false };
+        state.drillFilter = "all";
+        state.drillCursor = 0;
+        resetDrillQuestionState();
+        state.missedDrillIds.clear();
+        state.masteredDrillIds.clear();
+        state.readPassageIdx = 0;
+        state.readQuestionIdx = 0;
+        state.readChoice = null;
+        state.readChecked = false;
+        state.trapRadarOn = false;
+        state.emailKind = "party";
+        state.emailDrafts = { party: "", formal: "" };
+        state.emailShowModel = false;
+        state.mockIdx = 0;
+        state.mockAnswers = {};
+        state.mockSecondsLeft = 15 * 60;
+        state.mockPaused = false;
+        state.mockFinished = false;
+        state.mockQueuedCount = 0;
+        updateHeaderMeta();
+        render();
+        announce(`Loaded learner profile for ${newProfile.learner.name}.`);
+      }
+
+      openProfileBtn.addEventListener("click", () => {
+        jsonTextarea.value = JSON.stringify(state.profile, null, 2);
+        validationBox.hidden = true;
+        dialog.showModal();
+      });
+
+      closeProfileBtn.addEventListener("click", () => {
+        dialog.close("cancel");
+      });
+
+      dialog.addEventListener("close", () => {
+        dialog.returnValue = "";
+      });
+
+      // Fallback light-dismiss for browsers lacking <dialog closedby="any">
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => {
+          pressedOutside = outside(e);
+        });
+        dialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && outside(e)) dialog.close("backdrop");
+          pressedOutside = false;
+        });
+      }
+
+      fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const text = await file.text();
+        jsonTextarea.value = text;
+        validationBox.hidden = true;
+      });
+
+      resetProfileBtn.addEventListener("click", () => {
+        jsonTextarea.value = embeddedJsonText;
+        showValidationMessage(true, ["Restored embedded default JSON. Click Validate & Load to apply."]);
+      });
+
+      applyProfileBtn.addEventListener("click", () => {
+        let parsed;
+        try {
+          parsed = JSON.parse(jsonTextarea.value);
+        } catch (err) {
+          showValidationMessage(false, [`JSON syntax error: ${err.message}`]);
+          return;
+        }
+        const check = validateProfile(parsed);
+        if (!check.valid) {
+          showValidationMessage(false, check.errors);
+          return;
+        }
+        hotReloadProfile(parsed);
+        dialog.close("loaded");
+      });
+
+      // Mode Button Binding
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.dataset.mode));
+      });
+
+      // Master Render Dispatcher
+      function render() {
+        if (state.mode === "learn") renderLearn();
+        else if (state.mode === "drill") renderDrill();
+        else if (state.mode === "read") renderRead();
+        else if (state.mode === "email") renderEmail();
+        else if (state.mode === "mock") renderMock();
+        else renderReview();
+      }
+
+      updateHeaderMeta();
+      render();
+    })();
+  </script>
+</body>
+</html>

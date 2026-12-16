@@ -1,0 +1,8 @@
+# Exclude copyrighted textbook PDFs & temporary runtime artifacts
+*.pdf
+*.log
+.DS_Store
+.playwright-cli/
+__pycache__/
+*.pyc
+/tmp/

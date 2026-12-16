@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "learner": {
+    "name": "Khoi",
+    "exam_label": "Netzwerk neu A2.1 — Finals",
+    "focus_summary": "Gender+Case before endings, weil vs. denn word order, wenn vs. dass, als vs. wie, and Task 7 emails.",
+    "priority_categories": ["endings", "connectors", "vergleiche", "gefuehle", "hoeflich"],
+    "weakness_map": [
+      { "rank": 1, "id": "endings", "bug": "Guessing ending before locking Gender + Case", "evidence": "d[er] schwarz[e] Rock · mit d[em] Bluse · ein[e] Büro", "fix": "Lock Gender (der/das/die) + Case Trigger first → 5-Box / Signal-Transfer" },
+      { "rank": 2, "id": "connectors", "bug": "weil vs. denn & wenn vs. dass confusion", "evidence": "wenn after finden · flipped Wenn cause/effect · leihen mal?", "fix": "denn = Verb-2 · weil/dass/wenn = Verb-End · Wenn …, VERB SUBJ" },
+      { "rank": 3, "id": "vergleiche", "bug": "als vs. wie flipped + comparative forms", "evidence": "schwester wie · internationaller als · Hauptschule", "fix": "als = anders (-er) · wie = Zwilling (base form) · Gymnasium → Abitur" },
+      { "rank": 4, "id": "reading", "bug": "Reading MC keyword/negation trap", "evidence": "Matched Erfahrung, missed nicht nötig", "fix": "Circle nicht/kein/nie/nur; match paraphrases (Sa+So = Wochenende)" },
+      { "rank": 5, "id": "email", "bug": "Task 7 Email: missed bullet + modal/dass bugs", "evidence": "Missed arrival time · habst · will komme · Beste,", "fix": "Hit all 3 bullets · , dass … Verb · 1 modal + 1 infinitive · Liebe Grüße" }
+    ]
+  },
+  "connector_matrix": [
+    {
+      "pair": "weil vs. denn (Reason)",
+      "left": { "word": "weil", "syntax": "Nebensatz (Verb at END)", "example": "Lea kann nicht kommen, weil sie ihren Vater besucht.", "source_page": "A2.1 p.12" },
+      "right": { "word": "denn", "syntax": "Hauptsatz (Position 0 → Verb in Pos 2)", "example": "Ich finde den Film super, denn ich habe viel gelacht.", "source_page": "A2.1 p.35" },
+      "failure_mode": "Syntactic word-order flip: students put verb at the end after 'denn' or keep verb in Pos 2 after 'weil'."
+    },
+    {
+      "pair": "wenn vs. dass (Condition vs. Fact)",
+      "left": { "word": "wenn", "syntax": "Condition/Time (Verb-End; Verb-Comma-Verb when first)", "example": "Wenn meine Freundin wegfährt, bin ich traurig.", "source_page": "A2.1 p.46" },
+      "right": { "word": "dass", "syntax": "Fact/Opinion after finden/denken/hoffen (Verb-End)", "example": "Ich finde es toll, dass man Freunde schnell informieren kann.", "source_page": "A2.1 p.32" },
+      "failure_mode": "Semantic confusion: using 'wenn' after opinion verbs ('Ich finde es gut, wenn…') instead of 'dass'."
+    },
+    {
+      "pair": "als vs. wie (Comparison)",
+      "left": { "word": "als", "syntax": "Unequal comparison (always with Komparativ -er)", "example": "Das Tablet ist praktischer als der Laptop.", "source_page": "A2.1 p.37" },
+      "right": { "word": "wie", "syntax": "Equal comparison (genauso/nicht so + base form)", "example": "Der Laptop ist genauso praktisch wie das Tablet.", "source_page": "A2.1 p.37" },
+      "failure_mode": "Reversed pairing: attaching 'wie' to -er or adding -er inside 'genauso … wie'."
+    }
+  ],
+  "gefuehle_bank": [
+    "aufgeregt", "begeistert", "enttäuscht", "genervt", "glücklich",
+    "nervös", "sauer", "stolz", "traurig", "zufrieden"
+  ],
+  "drills": [
+    { "id": "e1", "cat": "endings", "type": "inline", "label": "Ch. 5 · Akkusativ m. (der Rock)", "grammar": { "art": "def", "case": "akk", "gen": "m" }, "parts": ["Ich kaufe ", { "pre": "d", "ans": "en", "role": "art" }, " ", { "pre": "schwarz", "ans": "en", "role": "adj" }, " Rock."], "diag": "\"kaufen\" triggers Akkusativ Maskulin (der Rock → den) → outside 5-box → den schwarzen Rock." },
+    { "id": "e2", "cat": "endings", "type": "inline", "label": "Ch. 5 · mit + Dativ f. (die Bluse)", "grammar": { "art": "def", "case": "dat", "gen": "f" }, "parts": ["Sie trägt das Hemd mit ", { "pre": "d", "ans": "er", "role": "art" }, " ", { "pre": "weiß", "ans": "en", "role": "adj" }, " Bluse."], "diag": "\"mit\" ALWAYS triggers Dativ! die Bluse → der, and ALL Dativ adjectives end in -en → mit der weißen Bluse." },
+    { "id": "e3", "cat": "endings", "type": "inline", "label": "Ch. 5 · Nominativ n. (das Essen)", "grammar": { "art": "def", "case": "nom", "gen": "n" }, "parts": [{ "pre": "D", "ans": "as", "role": "art" }, " ", { "pre": "lecker", "ans": "e", "role": "adj" }, " Essen ist wirklich super!"], "diag": "das Essen (Nom. n.) sits INSIDE the 5 core boxes → das leckere Essen." },
+    { "id": "e4", "cat": "endings", "type": "inline", "label": "Ch. 5 · aus + Dativ Pl. (die Zutaten)", "grammar": { "art": "def", "case": "dat", "gen": "p" }, "parts": ["Der Koch macht aus ", { "pre": "d", "ans": "en", "role": "art" }, " ", { "pre": "frisch", "ans": "en", "role": "adj" }, " Zutaten eine Suppe."], "diag": "\"aus\" triggers Dativ Plural → den frischen Zutaten." },
+    { "id": "e5", "cat": "endings", "type": "inline", "label": "Ch. 6 · Nominativ n. (das Büro)", "grammar": { "art": "indef", "case": "nom", "gen": "n" }, "parts": ["Das ist ", { "pre": "ein", "ans": "-", "role": "art" }, " ", { "pre": "groß", "ans": "es", "role": "adj" }, " Büro."], "diag": "Signal Transfer: das Büro is Neutrum. \"ein\" has zero ending, so the adjective steals -es → ein großes Büro." },
+    { "id": "e6", "cat": "endings", "type": "inline", "label": "Ch. 6 · Akkusativ m. (der Job)", "grammar": { "art": "indef", "case": "akk", "gen": "m" }, "parts": ["Ich suche ", { "pre": "ein", "ans": "en", "role": "art" }, " ", { "pre": "neu", "ans": "en", "role": "adj" }, " Job in Wien."], "diag": "\"suchen\" triggers Akkusativ Maskulin (der Job) → einen neuen Job." },
+    { "id": "e7", "cat": "endings", "type": "inline", "label": "Ch. 6 · Nominativ m. (der Klassiker)", "grammar": { "art": "indef", "case": "nom", "gen": "m" }, "parts": ["Das Konzert ist ", { "pre": "ein", "ans": "-", "role": "art" }, " ", { "pre": "bekannt", "ans": "er", "role": "adj" }, " Klassiker."], "diag": "Signal Transfer: der Klassiker is Maskulin. \"ein\" has zero ending → steals -er → ein bekannter Klassiker." },
+    { "id": "e8", "cat": "endings", "type": "inline", "label": "Ch. 6 · Dativ n. (das Fahrrad)", "grammar": { "art": "poss", "case": "dat", "gen": "n" }, "parts": ["Ich fahre mit ", { "pre": "mein", "ans": "em", "role": "art" }, " ", { "pre": "neu", "ans": "en", "role": "adj" }, " Fahrrad zur Arbeit."], "diag": "\"mit\" triggers Dativ Neutrum → meinem. ALL Dativ adjectives end in -en (never neuer!) → meinem neuen Fahrrad." },
+    { "id": "e9", "cat": "endings", "type": "inline", "label": "Ch. 5–6 · ohne + Akkusativ m. (der Ausweis)", "grammar": { "art": "poss", "case": "akk", "gen": "m" }, "parts": ["Ohne ", { "pre": "mein", "ans": "en", "role": "art" }, " ", { "pre": "gültig", "ans": "en", "role": "adj" }, " Ausweis darf ich nicht reisen."], "diag": "\"ohne\" ALWAYS triggers Akkusativ! der Ausweis → meinen gültigen Ausweis." },
+    { "id": "e10", "cat": "endings", "type": "inline", "label": "Ch. 6 · Dativ f. (die Band)", "grammar": { "art": "indef", "case": "dat", "gen": "f" }, "parts": ["Wir arbeiten mit ", { "pre": "ein", "ans": "er", "role": "art" }, " ", { "pre": "toll", "ans": "en", "role": "adj" }, " Band zusammen."], "diag": "\"mit\" triggers Dativ Feminin (die Band → einer) + ALL Dativ -en → einer tollen Band." },
+    { "id": "e11", "cat": "endings", "type": "inline", "label": "Ch. 6 · Possessiv Dativ Pl. (die Freunde)", "grammar": { "art": "poss", "case": "dat", "gen": "p" }, "parts": ["Am Samstag fahre ich zu ", { "pre": "mein", "ans": "en", "role": "art" }, " ", { "pre": "nett", "ans": "en", "role": "adj" }, " Freunden."], "diag": "\"zu\" triggers Dativ Plural → meinen netten Freunden (Plural with article = always -en)." },
+    { "id": "e12", "cat": "endings", "type": "inline", "label": "Ch. 6 · Plural ohne Artikel (die Preise)", "grammar": { "art": "zero", "case": "akk", "gen": "p" }, "parts": ["In diesem Geschäft gibt es ", { "pre": "günstig", "ans": "e", "role": "adj" }, " Preise!"], "diag": "Plural WITHOUT an article steals -e from \"die\" in Nom/Akk → günstige Preise." },
+
+    { "id": "c1", "cat": "connectors", "type": "choice", "label": "Ch. 1 · weil vs. denn (p.12 / p.35)", "prompt": "Lea kann nicht kommen, ___ sie ihren Vater besucht.", "options": ["weil", "denn"], "correct": "weil", "syntax_rule": "verb_end", "source_page": "p.12", "diag": "Verb \"besucht\" is at the VERY END → subordinate clause → \"weil\" (never \"denn\")." },
+    { "id": "c2", "cat": "connectors", "type": "choice", "label": "Ch. 3 · denn vs. weil (p.35)", "prompt": "Ich finde den Film super, ___ ich habe viel gelacht.", "options": ["denn", "weil"], "correct": "denn", "syntax_rule": "verb_2", "source_page": "p.35", "diag": "Verb \"habe\" stays in Position 2 (after \"ich\") → Position-0 coordinator → \"denn\"!" },
+    { "id": "c3", "cat": "connectors", "type": "text", "label": "Ch. 1 · weil Rewrite (p.12)", "prompt": "Verbinden Sie mit <strong>weil</strong>: <em>Er kommt nicht mit. Er muss arbeiten.</em>", "placeholder": "Er kommt nicht mit, weil …", "answers": ["Er kommt nicht mit, weil er arbeiten muss."], "syntax_rule": "verb_end", "source_page": "p.12", "diag": "With \"weil\", move conjugated modal \"muss\" to the absolute end: \"Er kommt nicht mit, weil er arbeiten muss.\"" },
+    { "id": "c4", "cat": "connectors", "type": "text", "label": "Ch. 4 · denn Rewrite (p.51)", "prompt": "Verbinden Sie mit <strong>denn</strong>: <em>Die Party ist billiger. Wir haben nicht viel Geld.</em>", "placeholder": "Die Party ist billiger, denn …", "answers": ["Die Party ist billiger, denn wir haben nicht viel Geld."], "syntax_rule": "verb_2", "source_page": "p.51", "diag": "With \"denn\" (Position 0), keep normal word order (Verb in Position 2): \"Die Party ist billiger, denn wir haben nicht viel Geld.\"" },
+    { "id": "c5", "cat": "connectors", "type": "text", "label": "Ch. 4 · wenn at Start (p.46)", "prompt": "Verbinden Sie mit <strong>Wenn</strong> am Anfang: <em>Es regnet. Ich bleibe zu Hause.</em>", "placeholder": "Wenn …", "answers": ["Wenn es regnet, bleibe ich zu Hause.", "Wenn es regnet, dann bleibe ich zu Hause."], "syntax_rule": "verb_comma_verb", "source_page": "p.46", "diag": "Verb-Comma-Verb: after \"Wenn es regnet,\", the verb \"bleibe\" comes immediately: \"Wenn es regnet, bleibe ich zu Hause.\"" },
+    { "id": "c6", "cat": "connectors", "type": "text", "label": "Ch. 3 · dass Opinion (p.32)", "prompt": "Verbinden Sie mit <strong>dass</strong>: <em>Ich finde es gut: Man kann alle Abschlüsse machen.</em>", "placeholder": "Ich finde es gut, dass …", "answers": ["Ich finde es gut, dass man alle Abschlüsse machen kann."], "syntax_rule": "verb_end", "source_page": "p.32", "diag": "After opinion verbs (finden/denken/hoffen), use \"dass\" + comma + verb at end: \"Ich finde es gut, dass man alle Abschlüsse machen kann.\"" },
+    { "id": "c7", "cat": "connectors", "type": "text", "label": "Ch. 4 · wenn Separable Verb (p.46)", "prompt": "Verbinden Sie mit <strong>Wenn</strong> am Anfang: <em>Meine Freundin fährt weg. Ich bin traurig.</em>", "placeholder": "Wenn …", "answers": ["Wenn meine Freundin wegfährt, bin ich traurig.", "Wenn meine Freundin wegfährt, dann bin ich traurig."], "syntax_rule": "verb_comma_verb", "source_page": "p.46", "diag": "Separable verb \"wegfahren\" rejoins as \"wegfährt\" at the end, followed by Verb-Comma-Verb: \"Wenn meine Freundin wegfährt, bin ich traurig.\"" },
+    { "id": "c8", "cat": "connectors", "type": "text", "label": "Ch. 3 · dass Separable Verb (p.32)", "prompt": "Verbinden Sie mit <strong>dass</strong>: <em>Ich möchte: Sie ruft mich an.</em>", "placeholder": "Ich möchte, dass …", "answers": ["Ich möchte, dass sie mich anruft."], "syntax_rule": "verb_end", "source_page": "p.32", "diag": "Separable verb \"anrufen\" stays together at the end: \"Ich möchte, dass sie mich anruft.\"" },
+    { "id": "c9", "cat": "connectors", "type": "choice", "label": "Ch. 3–4 · wenn vs. dass", "prompt": "Ich hoffe, ___ du am Samstag Zeit hast.", "options": ["dass", "wenn"], "correct": "dass", "syntax_rule": "verb_end", "source_page": "p.37", "diag": "After \"hoffen / denken / finden / hören\", use \"dass\" (fact/wish), never \"wenn\"." },
+    { "id": "c10", "cat": "connectors", "type": "choice", "label": "Ch. 4 · weil vs. wenn (p.47)", "prompt": "Leider können wir nicht kommen, ___ wir im Urlaub sind.", "options": ["weil", "wenn"], "correct": "weil", "syntax_rule": "verb_end", "source_page": "p.47", "diag": "Giving a concrete reason (because) → \"weil\" (Pia & Jan's wedding card, p.47)." },
+
+    { "id": "v1", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Komparativ + als/wie", "prompt": "Mathe ist ___ (schwer) ___ Englisch.", "blanks": [["schwerer", "Komparativ"], ["als", "als / wie"]], "diag": "Unequal comparison = Komparativ (schwerer, not Schwester!) + \"als\" (a = anders)." },
+    { "id": "v2", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Gleichheit (p.37)", "prompt": "Deutsch ist genauso ___ (interessant) ___ Geschichte.", "blanks": [["interessant", "Grundform"], ["wie", "als / wie"]], "diag": "\"genauso … wie\" uses the base form WITHOUT -er!" },
+    { "id": "v3", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Unregelmäßig (p.37)", "prompt": "Ein Tablet ist ___ (gut) ___ ein schwerer Laptop.", "blanks": [["besser", "Komparativ"], ["als", "als / wie"]], "diag": "Irregular comparative: gut → besser (never guter) + als." },
+    { "id": "v4", "cat": "vergleiche", "type": "dual", "label": "Ch. 3 · Umlaut (p.37)", "prompt": "Die Realschule dauert ___ (kurz) ___ das Gymnasium.", "blanks": [["kürzer", "Komparativ"], ["als", "als / wie"]], "diag": "Short adjective with umlaut: kurz → kürzer + als." },
+    { "id": "v5", "cat": "vergleiche", "type": "choice", "label": "Ch. 2 · Schultypen (p.25)", "prompt": "Welcher Schultyp dauert 8 Jahre und endet direkt mit dem Abitur?", "options": ["Gymnasium", "Hauptschule", "Realschule"], "correct": "Gymnasium", "diag": "Gymnasium (8 J.) → Abitur → Universität. Hauptschule (5 J.) → Hauptschulabschluss." },
+    { "id": "v6", "cat": "vergleiche", "type": "choice", "label": "Ch. 2 · Schultypen (p.25)", "prompt": "In welchem Schultyp kann man alle Abschlüsse machen?", "options": ["Gesamtschule", "Grundschule", "Hauptschule"], "correct": "Gesamtschule", "diag": "In der Gesamtschule (p.25) sind Hauptschulabschluss, Realschulabschluss und Abitur möglich." },
+
+    { "id": "g1", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.45)", "prompt": "Lena hat morgen ihre Führerscheinprüfung. Sie ist sehr ___.", "answers": ["nervös", "aufgeregt"], "diag": "Vor einer Prüfung ist man \"nervös\" oder \"aufgeregt\"." },
+    { "id": "g2", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.45)", "prompt": "Max hat den Marathon gewonnen. Er ist sehr ___ auf seine Medaille.", "answers": ["stolz"], "diag": "Nach einem Erfolg mit \"auf\" passt \"stolz\"." },
+    { "id": "g3", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.46)", "prompt": "Der Bus kommt jeden Tag 20 Minuten zu spät. Anna ist total ___.", "answers": ["genervt", "sauer"], "diag": "Bei Verspätung/Warten im Regen ist man \"genervt\" oder \"sauer\"." },
+    { "id": "g4", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle", "prompt": "Julia wollte ans Meer fahren, aber es regnet die ganze Woche. Sie ist ___.", "answers": ["enttäuscht", "traurig"], "diag": "Wenn ein Plan nicht klappt, ist man \"enttäuscht\" oder \"traurig\"." },
+    { "id": "g5", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle", "prompt": "Das Konzert der Band war fantastisch! Alle Fans waren ___.", "answers": ["begeistert", "glücklich"], "diag": "Von einem tollen Konzert ist man \"begeistert\"." },
+    { "id": "g6", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.46)", "prompt": "Meine beste Freundin fährt weg. Ich bin sehr ___.", "answers": ["traurig"], "diag": "Abschied von Freunden → \"traurig\"." },
+    { "id": "g7", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle (p.52)", "prompt": "Mein Kollege hilft überhaupt nicht. Ich bin ___.", "answers": ["sauer", "genervt"], "diag": "Wenn man sich ärgert, ist man \"sauer\"." },
+    { "id": "g8", "cat": "gefuehle", "type": "bank", "label": "Ch. 4 · Gefühle", "prompt": "Die Prüfung war okay und mein Job gefällt mir gut. Ich bin ___.", "answers": ["zufrieden", "glücklich"], "diag": "Ruhig positiv mit dem Ergebnis → \"zufrieden\"." },
+
+    { "id": "h1", "cat": "hoeflich", "type": "choice", "label": "Ch. 5 · Höflichkeit (p.63)", "prompt": "„Hören Sie auf! Geben Sie mir jetzt sofort mein Geld!“", "options": ["höflich", "unhöflich"], "correct": "unhöflich", "diag": "Imperativ + \"sofort!\" ist unhöflich." },
+    { "id": "h2", "cat": "hoeflich", "type": "choice", "label": "Ch. 5 · Höflichkeit (p.63)", "prompt": "„Entschuldigung, könnten Sie mir bitte kurz die Durchwahl geben?“", "options": ["höflich", "unhöflich"], "correct": "höflich", "diag": "\"Entschuldigung + könnten Sie + bitte\" = sehr höflich." },
+    { "id": "h3", "cat": "hoeflich", "type": "text", "label": "Ch. 5 · könnte (du, p.59)", "prompt": "Schreiben Sie höflich: <em>mir dein Handy kurz leihen / du / mal</em>", "placeholder": "Könntest …", "answers": ["Könntest du mir mal kurz dein Handy leihen?", "Könntest du mir kurz mal dein Handy leihen?", "Könntest du mir bitte mal kurz dein Handy leihen?"], "syntax_rule": "infinitive_last", "diag": "Particles (mal/kurz) stay BEFORE the final infinitive: \"Könntest du mir mal kurz dein Handy leihen?\"" },
+    { "id": "h4", "cat": "hoeflich", "type": "text", "label": "Ch. 5 · könnte (Sie, p.59)", "prompt": "Schreiben Sie höflich: <em>etwas für mich ausdrucken / Sie / bitte</em>", "placeholder": "Könnten …", "answers": ["Könnten Sie bitte etwas für mich ausdrucken?", "Könnten Sie etwas für mich bitte ausdrucken?"], "syntax_rule": "infinitive_last", "diag": "Separable verb \"ausdrucken\" stays joined at the absolute end: \"Könnten Sie bitte etwas für mich ausdrucken?\"" }
+  ],
+  "reading_sets": [
+    {
+      "id": "r1",
+      "title": "Text 1 (Ch. 6, S. 68): Vom Büro zum eigenen Laden — Marlies Haunstein",
+      "passage": "Marlies Haunstein hat Englisch studiert und fast 20 Jahre als Übersetzerin in einer Firma gearbeitet. Vor zwei Jahren wurde sie arbeitslos. Dann hatte sie eine Idee: Sie hat ein eigenes Geschäft eröffnet – dort verkauft sie Lebensmittel ohne Plastik. Jetzt hat sie keinen Chef mehr, aber sie trägt ein größeres finanzielles Risiko. Bald wird sie 45 Jahre alt und möchte ihren Laden bis zur Rente behalten.",
+      "questions": [
+        { "q": "1. Warum hat Marlies Haunstein ihren eigenen Laden eröffnet?", "opts": ["a) Weil sie fast 20 Jahre keine Arbeit hatte.", "b) Weil sie ihren Job verloren hat und eine neue Idee hatte.", "c) Weil sie kein Englisch mehr sprechen wollte."], "correct": 1, "why": "\"20 Jahre\" war ihre Zeit als Übersetzerin (a). Richtig ist b (wurde arbeitslos → hatte eine Idee)." },
+        { "q": "2. Was stimmt über ihre aktuelle Arbeit?", "opts": ["a) Sie arbeitet heute ohne Chef, hat aber mehr Risiko mit Geld.", "b) Sie verkauft bald keine Lebensmittel mehr, weil sie in Rente geht.", "c) Sie möchte mit 45 Jahren wieder als Übersetzerin arbeiten."], "correct": 0, "why": "\"keinen Chef mehr\" + \"größeres finanzielles Risiko\" = Option a." }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Text 2 (Ch. 6, S. 68): Vom Operationssaal in den Lkw — Dr. Markus Studer",
+      "passage": "Dr. Markus Studer hat in Zürich Medizin studiert und war 25 Jahre ein sehr erfolgreicher Herzchirurg und Oberarzt. Aber schon als Kind hatte er einen Traum: Er wollte Lkw-Fahrer werden. Jetzt ist er Fernfahrer und liebt die Freiheit auf der Straße. Er verdient weniger Geld als früher, aber er ist glücklich. Später möchte er vielleicht Busfahrer werden.",
+      "questions": [
+        { "q": "1. Was macht Dr. Markus Studer heute beruflich?", "opts": ["a) Er arbeitet als Arzt in einem Krankenhaus in Zürich.", "b) Er fährt beruflich Lkw.", "c) Er arbeitet schon als Busfahrer."], "correct": 1, "why": "Arzt war früher (a), Busfahrer ist ein Wunsch für später (c). Heute ist er Fernfahrer (b)." }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Text 3 (Ch. 6 & Einladung): Sommerfest im Büro",
+      "passage": "Liebe Kolleginnen und Kollegen, am Freitag, den 18. Juni, feiern wir ab 17:30 Uhr unser Sommerfest im Garten hinter dem Büro. Bitte bringen Sie gute Laune mit – für Essen und Getränke sorgt die Firma! Wer später als 19 Uhr kommt, soll mir bitte kurz bis Mittwoch eine E-Mail schreiben.",
+      "questions": [
+        { "q": "1. Was müssen die Gäste zum Sommerfest mitbringen?", "opts": ["a) Getränke und Essen.", "b) Nichts zum Essen – die Firma organisiert Essen und Getränke.", "c) Eine E-Mail bis Freitagabend."], "correct": 1, "why": "\"für Essen und Getränke sorgt die Firma\" → b." }
+      ]
+    }
+  ],
+  "email_prompts": {
+    "party": {
+      "label": "Informal (du)",
+      "passage": "Hallo! Am Sonntag feiere ich ab 16 Uhr mein neues Apartment im Parkweg 12. Hast du Zeit? Bring gern eine Kleinigkeit mit. Bitte schreib mir bis Freitag, wann du kommst. LG, Anna",
+      "points": ["Für die Einladung danken + sagen, ob du kommst", "Sagen, wann du kommst (Uhrzeit)", "Fragen oder sagen, was du mitbringst"],
+      "formal": false
+    },
+    "formal": {
+      "label": "Formal (Sie)",
+      "passage": "Sehr geehrte Kursteilnehmerinnen und Kursteilnehmer, am nächsten Donnerstag um 18:00 Uhr machen wir ein Kurs-Abschlussfest in Raum 204. Bitte teilen Sie uns bis Dienstag mit, ob Sie kommen und was Sie mitbringen möchten. Mit freundlichen Grüßen, Ihre Lehrerin Frau Weber",
+      "points": ["Höflich danken + zusagen/absagen", "Sagen, was Sie mitbringen", "Eine Frage stellen (z. B. Dauer oder Begleitung)"],
+      "formal": true
+    },
+    "model_upgraded": "Hallo Timo,\n\nvielen Dank für deine Einladung! Ich freue mich sehr für dich und komme am Samstag gern zu deiner Geburtstagsparty. Ich komme gegen 19:30 Uhr. Was soll ich mitbringen – einen Rotwein, Bier oder einen leckeren Kuchen? Kann ich auch meine Freundin mitbringen?\n\nBis Samstag!\nLiebe Grüße\nKhoi"
+  },
+  "mock_items": [
+    { "id": "m1", "label": "Gefühle", "q": "Tina hat das Stipendium bekommen! Sie ist überglücklich und sehr ___.", "kind": "choice", "opts": ["genervt", "stolz", "traurig"], "ans": "stolz", "drillRef": "g2" },
+    { "id": "m2", "label": "weil vs. denn", "q": "Ich finde den Film super, ___ ich habe viel gelacht.", "kind": "choice", "opts": ["denn", "weil", "dass"], "ans": "denn", "drillRef": "c2" },
+    { "id": "m3", "label": "wenn-Satz", "q": "Schreiben Sie mit \"Wenn\" am Anfang: Es ist kalt. Ich ziehe einen Mantel an.", "kind": "text", "answers": ["Wenn es kalt ist, ziehe ich einen Mantel an.", "Wenn es kalt ist, dann ziehe ich einen Mantel an."], "ans": "Wenn es kalt ist, ziehe ich einen Mantel an.", "drillRef": "c5" },
+    { "id": "m4", "label": "dass vs. wenn", "q": "Ich denke, ___ die Gesamtschule eine gute Idee ist.", "kind": "choice", "opts": ["dass", "wenn", "denn"], "ans": "dass", "drillRef": "c9" },
+    { "id": "m5", "label": "Vergleich", "q": "Der Zug ist schneller ___ das Fahrrad.", "kind": "choice", "opts": ["als", "wie"], "ans": "als", "drillRef": "v1" },
+    { "id": "m6", "label": "Vergleich", "q": "Mein Bruder ist genauso alt ___ mein Cousin.", "kind": "choice", "opts": ["als", "wie"], "ans": "wie", "drillRef": "v2" },
+    { "id": "m7", "label": "Schultypen", "q": "Welcher Abschluss führt direkt an die Universität?", "kind": "choice", "opts": ["Hauptschulabschluss", "Realschulabschluss", "Abitur"], "ans": "Abitur", "drillRef": "v5" },
+    { "id": "m8", "label": "Höflichkeit", "q": "„Könntest du mir bitte kurz das Fenster aufmachen?“", "kind": "choice", "opts": ["höflich", "unhöflich"], "ans": "höflich", "drillRef": "h2" },
+    { "id": "m9", "label": "könnte-Bitte", "q": "Ordnen Sie richtig: mir / könnten / helfen / Sie / bitte", "kind": "text", "answers": ["Könnten Sie mir bitte helfen?", "Könnten Sie mir helfen, bitte?"], "ans": "Könnten Sie mir bitte helfen?", "drillRef": "h4" },
+    { "id": "m10", "label": "Bestimmt Akk. m.", "q": "Ich nehme d___ (der) schwarz___ Pullover.", "kind": "choice", "opts": ["der / schwarze", "den / schwarzen", "dem / schwarzen"], "ans": "den / schwarzen", "drillRef": "e1" },
+    { "id": "m11", "label": "mit + Dativ f.", "q": "Anna fährt mit d___ (die) neu___ Straßenbahn.", "kind": "choice", "opts": ["die / neue", "der / neuen", "dem / neuen"], "ans": "der / neuen", "drillRef": "e2" },
+    { "id": "m12", "label": "Unbestimmt Nom. n.", "q": "Das ist ein___ (das) modern___ Restaurant.", "kind": "choice", "opts": ["ein / modernes", "eine / moderne", "einen / modernen"], "ans": "ein / modernes", "drillRef": "e5" },
+    { "id": "m13", "label": "ohne + Akk. m.", "q": "Ohne mein___ (der) Reisepass kann ich nicht fliegen.", "kind": "choice", "opts": ["meine", "meinen", "meinem"], "ans": "meinen", "drillRef": "e9" },
+    { "id": "m14", "label": "Possessiv Dativ n.", "q": "Ich fahre mit mein___ (das) alt___ Auto.", "kind": "choice", "opts": ["meinem / alten", "meinem / alter", "meinen / alten"], "ans": "meinem / alten", "drillRef": "e8" },
+    { "id": "m15", "label": "Possessiv Dativ Pl.", "q": "Wir feiern heute bei mein___ (die) nett___ Nachbarn.", "kind": "choice", "opts": ["meine / netten", "meinen / netten", "meinem / netten"], "ans": "meinen / netten", "drillRef": "e11" },
+    { "id": "m16", "label": "Reading MC Trap", "q": "Anzeige: „Eintritt für Studenten frei! Beginn 20 Uhr, Einlass ab 19 Uhr.“ Was stimmt?", "kind": "choice", "opts": ["Studenten müssen nichts bezahlen.", "Das Konzert beginnt um 19 Uhr.", "Studenten dürfen erst um 20 Uhr rein."], "ans": "Studenten müssen nichts bezahlen.", "drillRef": null }
+  ]
+}
